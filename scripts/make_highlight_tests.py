@@ -85,20 +85,20 @@ CASES = {
             ("return", "keyword.return"),
             ("err", "constructor"),
         ]),
-        ("    outer: for i in 0..10 {", [
+        ("    outer: for (i in 0..10) {", [
             ("outer", "label"),
             ("for", "keyword.repeat"),
             ("in", "keyword.repeat"),
             ("..", "operator"),
         ]),
-        ("        if i == 3 => break outer else => continue", [
+        ("        if (i == 3) break outer else continue", [
             ("if", "keyword.conditional"),
             ("break", "keyword.repeat"),
             ("else", "keyword.conditional"),
             ("continue", "keyword.repeat"),
         ]),
         ("    }", []),
-        ("    let done = match n { 0 => true else => false }", [
+        ("    let done = match (n) { 0 => true else => false }", [
             ("match", "keyword.conditional"),
             ("true", "boolean"),
         ]),
@@ -108,6 +108,15 @@ CASES = {
         ]),
         ("    run(limit = 3)", [("limit", "variable.parameter")]),
         ("    let p = point.{x = 1.0}", [("x", "variable.member")]),
+        ("    let t = async fetch(url)", [
+            ("async", "keyword.coroutine"),
+            ("fetch", "function.call"),
+        ]),
+        ("    let page = t.await?", [("await", "keyword.coroutine")]),
+        ("    select { r = t => r else => none }", [
+            ("select", "keyword.coroutine"),
+            ("else", "keyword.conditional"),
+        ]),
         ("}", []),
     ],
 }

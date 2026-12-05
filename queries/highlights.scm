@@ -191,6 +191,12 @@
 "return" @keyword.return
 
 [
+  "async"
+  "await"
+  "select"
+] @keyword.coroutine
+
+[
   "catch"
   "errdefer"
 ] @keyword.exception

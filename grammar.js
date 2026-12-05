@@ -5,7 +5,7 @@
  * Follows ../ruka/docs/grammar.md. The grammar is built for editor
  * highlighting, so it is more lenient than the spec in a few places:
  *
- * - Patterns in `if`/`while` conditions, `for` loops, and `match` arms are
+ * - Patterns in `if`/`while` conditions, `for` headers, and `match` arms are
  *   parsed as expressions. Every pattern form there (`some(x)`, `.{a, b}`,
  *   `'a' or 'e'`, `x as y`, open ranges) is also expression syntax, which
  *   avoids a pattern/expression ambiguity the parser can't settle early.
@@ -183,6 +183,12 @@ module.exports = grammar({
       $.block,
     ),
 
+    // `if`, `while`, and `for` close their head with `)`, so their branches
+    // need no marker. A block is itself an expression. The rule that one
+    // if/else chain uses only blocks or only expressions is left to the
+    // compiler; the parser accepts both.
+    _branch: $ => choice($._expression, $.assignment),
+
     // ---------------------------------------------------------------------
     // Expressions
     // ---------------------------------------------------------------------
@@ -203,6 +209,7 @@ module.exports = grammar({
       $.block,
       $.if_expression,
       $.match_expression,
+      $.select_expression,
       $.while_expression,
       $.for_expression,
       $.return_expression,
@@ -213,11 +220,13 @@ module.exports = grammar({
       $.interface_type,
       $.parenthesized_expression,
       $.unary_expression,
+      $.async_expression,
       $.binary_expression,
       $.range_expression,
       $.catch_expression,
       $.call_expression,
       $.field_expression,
+      $.await_expression,
       $.index_expression,
       $.try_expression,
       $.unwrap_expression,
@@ -226,6 +235,10 @@ module.exports = grammar({
     parenthesized_expression: $ => seq('(', $._expression, ')'),
 
     unary_expression: $ => prec(PREC.unary, seq(choice('not', '-'), $._expression)),
+
+    // The operand must end in a call; the type checker enforces that, so
+    // `async f(x)?` still parses and is reported as a type error.
+    async_expression: $ => prec(PREC.unary, seq('async', $._expression)),
 
     binary_expression: $ => {
       const table = [
@@ -272,9 +285,9 @@ module.exports = grammar({
       field('body', $._body),
     )),
 
-    // A trailing function follows the argument list. In an `if`/`while`/`for`
-    // header a `{` starts the body instead, so a trailing block is preferred
-    // only when both readings parse.
+    // A trailing function follows the argument list. A call followed by a
+    // block on the next line could also be two statements, so the trailing
+    // block is preferred only when both readings parse.
     call_expression: $ => prec(PREC.postfix, seq(
       field('function', $._expression),
       field('arguments', $.arguments),
@@ -302,6 +315,9 @@ module.exports = grammar({
       '.',
       field('field', $.identifier),
     )),
+
+    // `await` is a keyword, so `.await` never lexes as a field name.
+    await_expression: $ => prec(PREC.postfix, seq($._expression, '.', 'await')),
 
     index_expression: $ => prec(PREC.postfix, seq(
       field('value', $._expression),
@@ -365,34 +381,43 @@ module.exports = grammar({
     if_expression: $ => prec.right(seq(
       optional('const'),
       'if',
+      '(',
       field('condition', $._condition),
-      field('consequence', $._body),
+      ')',
+      field('consequence', $._branch),
       optional(field('alternative', $.else_clause)),
     )),
 
-    else_clause: $ => seq('else', choice($.if_expression, $._body)),
+    // `else if` needs no rule of its own: an `if` is an expression branch.
+    else_clause: $ => prec.right(seq('else', $._branch)),
 
     while_expression: $ => prec.right(seq(
       optional(field('label', $.label)),
       'while',
+      '(',
       field('condition', $._condition),
-      field('body', $._body),
+      ')',
+      field('body', $._branch),
     )),
 
     for_expression: $ => prec.right(seq(
       optional(field('label', $.label)),
       optional('const'),
       'for',
+      '(',
       optional(seq(optional('var'), field('pattern', $._expression), 'in')),
       field('iterable', $._expression),
-      field('body', $._body),
+      ')',
+      field('body', $._branch),
     )),
 
     label: $ => seq($.identifier, ':'),
 
     match_expression: $ => seq(
       'match',
+      '(',
       field('value', $._expression),
+      ')',
       '{',
       repeat($.match_arm),
       '}',
@@ -402,6 +427,22 @@ module.exports = grammar({
       seq(
         field('pattern', $._expression),
         optional(seq('if', field('guard', $._expression))),
+        field('body', $._body),
+      ),
+      seq('else', field('body', $._body)),
+    )),
+
+    select_expression: $ => seq(
+      'select',
+      '{',
+      repeat($.select_arm),
+      '}',
+    ),
+
+    select_arm: $ => prec.right(choice(
+      seq(
+        optional(seq(field('pattern', $._expression), '=')),
+        field('task', $._expression),
         field('body', $._body),
       ),
       seq('else', field('body', $._body)),

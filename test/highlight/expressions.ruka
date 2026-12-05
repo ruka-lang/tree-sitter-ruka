@@ -20,20 +20,20 @@ const main = () {
 //                   ^ keyword.exception
 //                              ^ keyword.return
 //                                     ^ constructor
-    outer: for i in 0..10 {
+    outer: for (i in 0..10) {
 //  ^ label
 //         ^ keyword.repeat
-//               ^ keyword.repeat
-//                   ^ operator
-        if i == 3 => break outer else => continue
+//                ^ keyword.repeat
+//                    ^ operator
+        if (i == 3) break outer else continue
 //      ^ keyword.conditional
-//                   ^ keyword.repeat
-//                               ^ keyword.conditional
-//                                       ^ keyword.repeat
+//                  ^ keyword.repeat
+//                              ^ keyword.conditional
+//                                   ^ keyword.repeat
     }
-    let done = match n { 0 => true else => false }
+    let done = match (n) { 0 => true else => false }
 //             ^ keyword.conditional
-//                            ^ boolean
+//                              ^ boolean
     defer close(move file)
 //  ^ keyword
 //              ^ keyword.modifier
@@ -41,4 +41,12 @@ const main = () {
 //      ^ variable.parameter
     let p = point.{x = 1.0}
 //                 ^ variable.member
+    let t = async fetch(url)
+//          ^ keyword.coroutine
+//                ^ function.call
+    let page = t.await?
+//               ^ keyword.coroutine
+    select { r = t => r else => none }
+//  ^ keyword.coroutine
+//                      ^ keyword.conditional
 }

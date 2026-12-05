@@ -224,7 +224,10 @@ const main = () {
     timed() {
         work()
     }
-    if ready() {
+    if (ready()) {
+        go()
+    }
+    if (items.any() (x) => x > 3) {
         go()
     }
 }
@@ -262,6 +265,23 @@ const main = () {
           condition: (call_expression
             function: (identifier)
             arguments: (arguments))
+          consequence: (block
+            (call_expression
+              function: (identifier)
+              arguments: (arguments))))
+        (if_expression
+          condition: (call_expression
+            function: (field_expression
+              value: (identifier)
+              field: (identifier))
+            arguments: (arguments)
+            trailing: (function_expression
+              parameters: (parameters
+                (parameter
+                  name: (identifier)))
+              body: (binary_expression
+                left: (identifier)
+                right: (integer))))
           consequence: (block
             (call_expression
               function: (identifier)

@@ -1,0 +1,66 @@
+==================
+Async calls and await
+==================
+
+const main = () {
+    let t = async fetch(url)
+    let p = t.await?
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (async_expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))))
+        (local_declaration
+          pattern: (identifier)
+          value: (try_expression
+            (await_expression
+              (identifier))))))))
+
+==================
+Select
+==================
+
+const main = () {
+    select {
+        ok(page) = primary => page
+        timeout(5000) => fallback
+        else => none
+    }
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (select_expression
+          (select_arm
+            pattern: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))
+            task: (identifier)
+            body: (identifier))
+          (select_arm
+            task: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (integer)))
+            body: (identifier))
+          (select_arm
+            body: (identifier)))))))

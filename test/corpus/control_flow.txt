@@ -1,12 +1,14 @@
 ==================
-If with arrow and block bodies
+If with expression and block branches
 ==================
 
 const main = () {
-    let sign = if n > 0 => 1 else if n < 0 => -1 else => 0
-    if ready {
+    let sign = if (n > 0) 1 else if (n < 0) -1 else 0
+    if (ready) {
         start()
-    } else => stop()
+    } else {
+        stop()
+    }
 }
 
 ---
@@ -40,17 +42,18 @@ const main = () {
               function: (identifier)
               arguments: (arguments)))
           alternative: (else_clause
-            (call_expression
-              function: (identifier)
-              arguments: (arguments))))))))
+            (block
+              (call_expression
+                function: (identifier)
+                arguments: (arguments)))))))))
 
 ==================
 Pattern conditions
 ==================
 
 const main = () {
-    if some(name) = lookup(id) => greet(name)
-    while some(line) = stream.next() => process(line)
+    if (some(name) = lookup(id)) greet(name)
+    while (some(line) = stream.next()) process(line)
 }
 
 ---
@@ -96,16 +99,16 @@ For loops, labels, and break values
 ==================
 
 const main = () {
-    for 0..3 => tick()
-    for var x in xs {
+    for (0..3) tick()
+    for (var x in xs) {
         x = x + 1
     }
-    let found = outer: for row in grid {
-        for x in row {
-            if x < 0 => break outer
+    let found = outer: for (row in grid) {
+        for (x in row) {
+            if (x < 0) break outer
         }
     }
-    const for field in fields => use(field)
+    const for (field in fields) use(field)
 }
 
 ---
@@ -162,7 +165,7 @@ const main = () {
 Match
 ==================
 
-const area = (s: shape): f64 => match s {
+const area = (s: shape): f64 => match (s) {
     circle(r) => 3.14 * r * r
     rect(.{w, h}) => w * h
     'a' or 'e' => 1.0
