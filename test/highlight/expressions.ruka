@@ -1,0 +1,44 @@
+const main = () {
+    let name = "hi {who}\n"
+//  ^ keyword
+//                 ^ punctuation.special
+//                      ^ string.escape
+    local var n: u8 = 0xff
+//  ^ keyword.modifier
+//               ^ type.builtin
+//                    ^ number
+    let f = 1.5e3
+//          ^ number.float
+    let c = '\u{1F600}'
+//          ^ character
+    let value = some(1) or none
+//              ^ constructor
+//                      ^ keyword.operator
+//                         ^ constructor
+    let x = @cast(n) catch e => return err(e)
+//          ^ function.builtin
+//                   ^ keyword.exception
+//                              ^ keyword.return
+//                                     ^ constructor
+    outer: for i in 0..10 {
+//  ^ label
+//         ^ keyword.repeat
+//               ^ keyword.repeat
+//                   ^ operator
+        if i == 3 => break outer else => continue
+//      ^ keyword.conditional
+//                   ^ keyword.repeat
+//                               ^ keyword.conditional
+//                                       ^ keyword.repeat
+    }
+    let done = match n { 0 => true else => false }
+//             ^ keyword.conditional
+//                            ^ boolean
+    defer close(move file)
+//  ^ keyword
+//              ^ keyword.modifier
+    run(limit = 3)
+//      ^ variable.parameter
+    let p = point.{x = 1.0}
+//                 ^ variable.member
+}

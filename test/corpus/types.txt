@@ -1,0 +1,183 @@
+==================
+Record type
+==================
+
+const config = record {
+    width: u32 = 800
+    title: string
+    private retries: int = 3
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (record_type
+      (record_field
+        name: (identifier)
+        type: (type_identifier)
+        default: (integer))
+      (record_field
+        name: (identifier)
+        type: (type_identifier))
+      (record_field
+        name: (identifier)
+        type: (type_identifier)
+        default: (integer)))))
+
+==================
+Inline record type with commas
+==================
+
+const pair = record { quot: int, rem: int }
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (record_type
+      (record_field
+        name: (identifier)
+        type: (type_identifier))
+      (record_field
+        name: (identifier)
+        type: (type_identifier)))))
+
+==================
+Variant types
+==================
+
+const shape = variant {
+    circle: f64
+    rect: record { w: f64, h: f64 }
+    empty
+}
+
+const opcode = variant(u8) {
+    load = 0x01
+    halt = 0xFF
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (variant_type
+      (variant_tag
+        name: (identifier)
+        type: (type_identifier))
+      (variant_tag
+        name: (identifier)
+        type: (record_type
+          (record_field
+            name: (identifier)
+            type: (type_identifier))
+          (record_field
+            name: (identifier)
+            type: (type_identifier))))
+      (variant_tag
+        name: (identifier))))
+  (declaration
+    name: (identifier)
+    value: (variant_type
+      backing: (type_identifier)
+      (variant_tag
+        name: (identifier)
+        value: (integer))
+      (variant_tag
+        name: (identifier)
+        value: (integer)))))
+
+==================
+Interface type
+==================
+
+const drawable = interface {
+    shape
+    area(self): () -> f64
+    next(var self): () -> ?item
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (interface_type
+      (type_identifier)
+      (interface_method
+        name: (identifier)
+        (self)
+        type: (function_type
+          return_type: (type_identifier)))
+      (interface_method
+        name: (identifier)
+        (self)
+        type: (function_type
+          return_type: (option_type
+            (type_identifier)))))))
+
+==================
+Compound types
+==================
+
+const f = (
+    a: [..]int,
+    b: []u8,
+    c: !u16,
+    d: int!string,
+    e: (int, ~sep: string) -> string,
+    g: std.map(string, int),
+    h: shape and printable,
+) {}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (array_type
+            element: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (array_type
+            element: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (result_type
+            (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (result_type
+            (type_identifier)
+            (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (function_type
+            (type_identifier)
+            (named_type_parameter
+              name: (identifier)
+              type: (type_identifier))
+            return_type: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (generic_type
+            (scoped_type
+              (identifier)
+              (type_identifier))
+            (type_arguments
+              (type_identifier)
+              (type_identifier))))
+        (parameter
+          name: (identifier)
+          type: (constraint_type
+            (type_identifier)
+            (type_identifier))))
+      body: (block))))

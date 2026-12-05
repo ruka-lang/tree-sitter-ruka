@@ -1,0 +1,45 @@
+/** A point. */
+// <- comment.documentation
+const point = record { x: f64, y: f64 }
+// <- keyword
+//    ^ type
+//            ^ keyword.type
+//                     ^ variable.member
+//                        ^ type.builtin
+const length (self) = (): f64 => self.x
+//    ^ function.method
+//            ^ variable.builtin
+//                            ^ operator
+//                                    ^ variable.member
+private helper = (~name: string, var n: int): int => n
+// <- keyword.modifier
+//      ^ function
+//                 ^ variable.parameter
+//                       ^ type.builtin
+//                               ^ keyword
+//                                   ^ variable.parameter
+const new (point) = (x: f64): point => point.{x}
+//    ^ function
+//         ^ type
+//                                          ^ punctuation.bracket
+const shape = variant { circle: f64, empty }
+//            ^ keyword.type
+//                      ^ constructor
+//                                   ^ constructor
+const drawable = interface { area(self): () -> f64 }
+//               ^ keyword.type
+//                           ^ function.method
+//                                          ^ operator
+const maybe = (x: ?list(int), y: [..]u8) {}
+//                ^ operator
+//                 ^ type
+//                                   ^ type.builtin
+test "adds" {
+// <- keyword
+//   ^ string
+    std.testing.expect_eq(add(1, 2), 3) // done
+//              ^ function.method.call
+//                        ^ function.call
+//                            ^ number
+//                                      ^ comment
+}

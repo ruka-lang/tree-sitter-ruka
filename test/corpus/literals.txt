@@ -1,0 +1,169 @@
+==================
+Numbers
+==================
+
+const a = .{42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (data_literal
+      (integer)
+      (integer)
+      (integer)
+      (integer)
+      (integer)
+      (float)
+      (float)
+      (float))))
+
+==================
+Characters and booleans
+==================
+
+const a = .{'a', '\n', '\u{1F600}', true, false, void}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (data_literal
+      (character)
+      (character)
+      (character)
+      (boolean)
+      (boolean)
+      (identifier))))
+
+==================
+String interpolation and escapes
+==================
+
+const s = "hello, {name.len()}! \{not\} \n"
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (string
+      (string_content)
+      (interpolation
+        (call_expression
+          function: (field_expression
+            value: (identifier)
+            field: (identifier))
+          arguments: (arguments)))
+      (string_content)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence))))
+
+==================
+Multiline string
+==================
+
+const report =
+    |"
+    | hello {name}!
+    | done
+    |"
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (multiline_string
+      (multiline_line
+        (string_content)
+        (interpolation
+          (identifier))
+        (string_content))
+      (multiline_line
+        (string_content)))))
+
+==================
+Record and array literals
+==================
+
+const main = () {
+    let p = point.{x = 1.0, y = 2.0}
+    let q: point = .{
+        x
+        y = 0.0
+    }
+    let bytes = [..]u8.{1, 2}
+    let pair = [].{1, 2}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (typed_literal
+            type: (identifier)
+            value: (data_literal
+              (field_initializer
+                name: (identifier)
+                value: (float))
+              (field_initializer
+                name: (identifier)
+                value: (float)))))
+        (local_declaration
+          pattern: (identifier)
+          type: (type_identifier)
+          value: (data_literal
+            (identifier)
+            (field_initializer
+              name: (identifier)
+              value: (float))))
+        (local_declaration
+          pattern: (identifier)
+          value: (typed_literal
+            type: (array_type
+              element: (type_identifier))
+            value: (data_literal
+              (integer)
+              (integer))))
+        (local_declaration
+          pattern: (identifier)
+          value: (typed_literal
+            type: (array_type)
+            value: (data_literal
+              (integer)
+              (integer))))))))
+
+==================
+Comments
+==================
+
+/*! File docs. */
+
+// line comment
+/* outer /* nested */ still a comment */
+/** Docs for limit. */
+const limit = 1 // trailing
+
+---
+
+(source_file
+  (doc_comment)
+  (line_comment)
+  (block_comment)
+  (doc_comment)
+  (declaration
+    name: (identifier)
+    value: (integer))
+  (line_comment))

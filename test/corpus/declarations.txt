@@ -1,0 +1,285 @@
+==================
+Constant declaration
+==================
+
+const limit = 64
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (integer)))
+
+==================
+Private declaration with a type annotation
+==================
+
+private ratio: f64 = 0.5
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    type: (type_identifier)
+    value: (float)))
+
+==================
+Function declaration
+==================
+
+const add = (a: int, b: int): int => a + b
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier))
+        (parameter
+          name: (identifier)
+          type: (type_identifier)))
+      return_type: (type_identifier)
+      body: (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+==================
+Method and associated function declarations
+==================
+
+const length (self) = (): f64 => self.x
+const scale (var self) = (factor: f64) {
+    self.x = self.x * factor
+}
+const new (point) = (x: f64, y: f64): point => .{x, y}
+override format (self: meters) = (): string => "m"
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    receiver: (receiver
+      (self))
+    value: (function_expression
+      parameters: (parameters)
+      return_type: (type_identifier)
+      body: (field_expression
+        value: (self)
+        field: (identifier))))
+  (declaration
+    name: (identifier)
+    receiver: (receiver
+      (self))
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier)))
+      body: (block
+        (assignment
+          left: (field_expression
+            value: (self)
+            field: (identifier))
+          right: (binary_expression
+            left: (field_expression
+              value: (self)
+              field: (identifier))
+            right: (identifier))))))
+  (declaration
+    name: (identifier)
+    receiver: (receiver
+      type: (type_identifier))
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier))
+        (parameter
+          name: (identifier)
+          type: (type_identifier)))
+      return_type: (type_identifier)
+      body: (data_literal
+        (identifier)
+        (identifier))))
+  (declaration
+    name: (identifier)
+    receiver: (receiver
+      (self)
+      type: (type_identifier))
+    value: (function_expression
+      parameters: (parameters)
+      return_type: (type_identifier)
+      body: (string
+        (string_content)))))
+
+==================
+Destructuring import
+==================
+
+const .{sqrt, pow as power} = @import("math.ruka")
+
+---
+
+(source_file
+  (declaration
+    pattern: (destructure_pattern
+      (identifier)
+      (as_pattern
+        (identifier)
+        (identifier)))
+    value: (call_expression
+      function: (builtin_identifier)
+      arguments: (arguments
+        (string
+          (string_content))))))
+
+==================
+Local declarations
+==================
+
+const main = () {
+    let name = "Ruka"
+    var count: u8 = 0
+    local var buf: [64]u8 = .{}
+    let .{x, var y} = p
+    count = count + 1
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (string
+            (string_content)))
+        (local_declaration
+          pattern: (identifier)
+          type: (type_identifier)
+          value: (integer))
+        (local_declaration
+          pattern: (identifier)
+          type: (array_type
+            size: (integer)
+            element: (type_identifier))
+          value: (data_literal))
+        (local_declaration
+          pattern: (destructure_pattern
+            (identifier)
+            (identifier))
+          value: (identifier))
+        (assignment
+          left: (identifier)
+          right: (binary_expression
+            left: (identifier)
+            right: (integer)))))))
+
+==================
+Parameter qualifiers and named parameters
+==================
+
+const f = (const t: type, var a: t, move buf: [..]u8, ~sep: ?string) {}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier))
+        (parameter
+          name: (identifier)
+          type: (type_identifier))
+        (parameter
+          name: (identifier)
+          type: (array_type
+            element: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (option_type
+            (type_identifier))))
+      body: (block))))
+
+==================
+Test declaration
+==================
+
+test "add works" {
+    std.testing.expect_eq(add(1, 2), 3)
+}
+
+---
+
+(source_file
+  (test_declaration
+    name: (string
+      (string_content))
+    body: (block
+      (call_expression
+        function: (field_expression
+          value: (field_expression
+            value: (identifier)
+            field: (identifier))
+          field: (identifier))
+        arguments: (arguments
+          (call_expression
+            function: (identifier)
+            arguments: (arguments
+              (integer)
+              (integer)))
+          (integer))))))
+
+==================
+Methods declared inside a type builder
+==================
+
+const list = (const t: type): type {
+    const list = record { items: [..]t }
+    const push (var self) = (item: t) {}
+    list
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier)))
+      return_type: (type_identifier)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (record_type
+            (record_field
+              name: (identifier)
+              type: (array_type
+                element: (type_identifier)))))
+        (local_declaration
+          pattern: (identifier)
+          receiver: (receiver
+            (self))
+          value: (function_expression
+            parameters: (parameters
+              (parameter
+                name: (identifier)
+                type: (type_identifier)))
+            body: (block)))
+        (identifier)))))

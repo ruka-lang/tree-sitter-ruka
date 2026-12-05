@@ -1,0 +1,28 @@
+# Node artifacts
+build/
+prebuilds/
+node_modules/
+package-lock.json
+
+# Zig artifacts
+.zig-cache/
+zig-cache/
+zig-out/
+
+# Example dirs
+/examples/*/
+
+# Grammar volatiles
+*.wasm
+*.obj
+*.o
+
+# Archives
+*.tar.gz
+*.tgz
+*.zip
+
+.DS_Store
+# Parsers built locally
+*.so
+*.dylib

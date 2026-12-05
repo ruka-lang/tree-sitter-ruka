@@ -1,0 +1,268 @@
+==================
+Operator precedence
+==================
+
+const x = a + b * c ** d
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (binary_expression
+      left: (identifier)
+      right: (binary_expression
+        left: (identifier)
+        right: (binary_expression
+          left: (identifier)
+          right: (identifier))))))
+
+==================
+Logical, wrapping, and unary operators
+==================
+
+const x = not ready and n +% 1 > -m or done
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (binary_expression
+      left: (binary_expression
+        left: (unary_expression
+          (identifier))
+        right: (binary_expression
+          left: (binary_expression
+            left: (identifier)
+            right: (integer))
+          right: (unary_expression
+            (identifier))))
+      right: (identifier))))
+
+==================
+Pipe, ranges, and postfix operators
+==================
+
+const x = items[1..3] |> sum(start = 0)?.value!
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (binary_expression
+      left: (index_expression
+        value: (identifier)
+        index: (range_expression
+          (integer)
+          (integer)))
+      right: (unwrap_expression
+        (field_expression
+          value: (try_expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (named_argument
+                  name: (identifier)
+                  value: (integer)))))
+          field: (identifier))))))
+
+==================
+Call-site markers and closures
+==================
+
+const main = () {
+    bump(var q)
+    consume(move data)
+    let cleanup = move () => file.close()
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (call_expression
+          function: (identifier)
+          arguments: (arguments
+            (identifier)))
+        (call_expression
+          function: (identifier)
+          arguments: (arguments
+            (identifier)))
+        (local_declaration
+          pattern: (identifier)
+          value: (function_expression
+            parameters: (parameters)
+            body: (call_expression
+              function: (field_expression
+                value: (identifier)
+                field: (identifier))
+              arguments: (arguments))))))))
+
+==================
+Catch and option fallback
+==================
+
+const main = () {
+    let port = find("port") or 8080
+    let n = parse(text) catch e {
+        println("bad: {e}")
+        0
+    }
+    let line = next() or return
+    let v = parse(s) catch => continue
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (binary_expression
+            left: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (string
+                  (string_content))))
+            right: (integer)))
+        (local_declaration
+          pattern: (identifier)
+          value: (catch_expression
+            value: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))
+            error: (identifier)
+            body: (block
+              (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  (string
+                    (string_content)
+                    (interpolation
+                      (identifier)))))
+              (integer))))
+        (local_declaration
+          pattern: (identifier)
+          value: (binary_expression
+            left: (call_expression
+              function: (identifier)
+              arguments: (arguments))
+            right: (return_expression)))
+        (local_declaration
+          pattern: (identifier)
+          value: (catch_expression
+            value: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))
+            body: (continue_expression)))))))
+
+==================
+Defer and errdefer
+==================
+
+const save = (path: string): !void {
+    let file = std.fs.create(path)?
+    defer file.close()
+    errdefer e => log(e)
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier)))
+      return_type: (result_type
+        (type_identifier))
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (try_expression
+            (call_expression
+              function: (field_expression
+                value: (field_expression
+                  value: (identifier)
+                  field: (identifier))
+                field: (identifier))
+              arguments: (arguments
+                (identifier)))))
+        (defer_statement
+          (call_expression
+            function: (field_expression
+              value: (identifier)
+              field: (identifier))
+            arguments: (arguments)))
+        (errdefer_statement
+          error: (identifier)
+          (call_expression
+            function: (identifier)
+            arguments: (arguments
+              (identifier))))))))
+
+==================
+Trailing functions
+==================
+
+const main = () {
+    let doubled = xs.map() (x) => x * 2
+    timed() {
+        work()
+    }
+    if ready() {
+        go()
+    }
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (call_expression
+            function: (field_expression
+              value: (identifier)
+              field: (identifier))
+            arguments: (arguments)
+            trailing: (function_expression
+              parameters: (parameters
+                (parameter
+                  name: (identifier)))
+              body: (binary_expression
+                left: (identifier)
+                right: (integer)))))
+        (call_expression
+          function: (identifier)
+          arguments: (arguments)
+          trailing: (block
+            (call_expression
+              function: (identifier)
+              arguments: (arguments))))
+        (if_expression
+          condition: (call_expression
+            function: (identifier)
+            arguments: (arguments))
+          consequence: (block
+            (call_expression
+              function: (identifier)
+              arguments: (arguments))))))))

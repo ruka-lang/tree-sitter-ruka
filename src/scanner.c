@@ -1,0 +1,131 @@
+// External scanner for Ruka.
+//
+// Handles the two lexical forms a regular token can't express:
+//
+// - Block comments nest (`/* a /* b */ c */`), which needs a depth counter.
+//   `/** … */` and `/*! … */` are doc comments.
+// - String content. Comments are extras and so are valid at every token
+//   boundary, including just inside a string; scanning string content here
+//   lets the scanner know it is in a string and not read `"/* x"` as a comment.
+
+#include "tree_sitter/parser.h"
+
+#include <wctype.h>
+
+enum TokenType {
+    BLOCK_COMMENT,
+    DOC_COMMENT,
+    STRING_CONTENT,
+    MULTILINE_CONTENT,
+    ERROR_SENTINEL,
+};
+
+void *tree_sitter_ruka_external_scanner_create(void) { return NULL; }
+
+void tree_sitter_ruka_external_scanner_destroy(void *payload) { (void)payload; }
+
+unsigned tree_sitter_ruka_external_scanner_serialize(void *payload, char *buffer) {
+    (void)payload;
+    (void)buffer;
+    return 0;
+}
+
+void tree_sitter_ruka_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+    (void)payload;
+    (void)buffer;
+    (void)length;
+}
+
+static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
+
+static void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
+
+// Consumes string text up to the next escape, interpolation brace, or line
+// end. Ordinary strings also stop at the closing quote; multiline lines may
+// contain quotes.
+static bool scan_string_content(TSLexer *lexer, bool stops_at_quote, enum TokenType symbol) {
+    bool consumed_any = false;
+
+    while (!lexer->eof(lexer)) {
+        int32_t next = lexer->lookahead;
+
+        bool ends_content = next == '\\' || next == '{' || next == '}' || next == '\n';
+        if (ends_content || (stops_at_quote && next == '"')) break;
+
+        advance(lexer);
+        consumed_any = true;
+    }
+
+    lexer->result_symbol = symbol;
+    return consumed_any;
+}
+
+static bool scan_block_comment(TSLexer *lexer, const bool *valid_symbols) {
+    while (iswspace(lexer->lookahead)) skip(lexer);
+
+    if (lexer->lookahead != '/') return false;
+    advance(lexer);
+    if (lexer->lookahead != '*') return false;
+    advance(lexer);
+
+    bool is_doc = false;
+
+    if (lexer->lookahead == '!') {
+        is_doc = true;
+    } else if (lexer->lookahead == '*') {
+        advance(lexer);
+
+        // `/**/` is an empty plain comment, not the start of a doc comment.
+        if (lexer->lookahead == '/') {
+            advance(lexer);
+            lexer->result_symbol = BLOCK_COMMENT;
+            return valid_symbols[BLOCK_COMMENT];
+        }
+
+        is_doc = true;
+    }
+
+    unsigned depth = 1;
+
+    while (depth > 0 && !lexer->eof(lexer)) {
+        if (lexer->lookahead == '/') {
+            advance(lexer);
+            if (lexer->lookahead == '*') {
+                advance(lexer);
+                depth++;
+            }
+        } else if (lexer->lookahead == '*') {
+            advance(lexer);
+            if (lexer->lookahead == '/') {
+                advance(lexer);
+                depth--;
+            }
+        } else {
+            advance(lexer);
+        }
+    }
+
+    enum TokenType symbol = is_doc ? DOC_COMMENT : BLOCK_COMMENT;
+    lexer->result_symbol = symbol;
+    return valid_symbols[symbol];
+}
+
+bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+    (void)payload;
+
+    if (valid_symbols[ERROR_SENTINEL]) return false;
+
+    if (valid_symbols[STRING_CONTENT]) {
+        return scan_string_content(lexer, true, STRING_CONTENT);
+    }
+
+    if (valid_symbols[MULTILINE_CONTENT]) {
+        return scan_string_content(lexer, false, MULTILINE_CONTENT);
+    }
+
+    if (valid_symbols[BLOCK_COMMENT] || valid_symbols[DOC_COMMENT]) {
+        return scan_block_comment(lexer, valid_symbols);
+    }
+
+    return false;
+}
