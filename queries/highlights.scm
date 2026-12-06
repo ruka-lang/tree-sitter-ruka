@@ -35,7 +35,11 @@
 
 (self) @variable.builtin
 
-(builtin_identifier) @function.builtin
+; Prelude names (`@name`) are values unless they are called.
+(prelude_identifier) @variable.builtin
+
+(call_expression
+  function: (prelude_identifier) @function.builtin)
 
 ((identifier) @constructor
   (#any-of? @constructor "some" "none" "ok" "err"))
@@ -193,7 +197,6 @@
 [
   "async"
   "await"
-  "select"
 ] @keyword.coroutine
 
 [
@@ -250,7 +253,6 @@
   "]"
   "{"
   "}"
-  ".{"
 ] @punctuation.bracket
 
 [

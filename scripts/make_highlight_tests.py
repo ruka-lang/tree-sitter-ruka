@@ -17,13 +17,12 @@ CASES = {
             ("x", "variable.member"),
             ("f64", "type.builtin"),
         ]),
-        ("const length (self) = (): f64 => self.x", [
+        ("const length (self) = (): f64 { self.x }", [
             ("length", "function.method"),
             ("self", "variable.builtin"),
-            ("=>", "operator"),
             ("x", "variable.member"),
         ]),
-        ("private helper = (~name: string, var n: int): int => n", [
+        ("private helper = (~name: string, var n: int): int { n }", [
             ("private", "keyword.modifier"),
             ("helper", "function"),
             ("name", "variable.parameter"),
@@ -31,10 +30,10 @@ CASES = {
             ("var", "keyword"),
             ("n", "variable.parameter"),
         ]),
-        ("const new (point) = (x: f64): point => point.{x}", [
+        ("const new (point) = (x: f64): point { point{x} }", [
             ("new", "function"),
             ("point", "type"),
-            (".{", "punctuation.bracket"),
+            ("{", 2, "punctuation.bracket"),
         ]),
         ("const shape = variant { circle: f64, empty }", [
             ("variant", "keyword.type"),
@@ -79,11 +78,15 @@ CASES = {
             ("or", "keyword.operator"),
             ("none", "constructor"),
         ]),
-        ("    let x = @cast(n) catch e => return err(e)", [
+        ("    let x = @cast(n) catch (e) return err(e)", [
             ("@cast", "function.builtin"),
             ("catch", "keyword.exception"),
             ("return", "keyword.return"),
             ("err", "constructor"),
+        ]),
+        ("    let led = @board.leds", [
+            ("@board", "variable.builtin"),
+            ("leds", "variable.member"),
         ]),
         ("    outer: for (i in 0..10) {", [
             ("outer", "label"),
@@ -98,8 +101,9 @@ CASES = {
             ("continue", "keyword.repeat"),
         ]),
         ("    }", []),
-        ("    let done = match (n) { 0 => true else => false }", [
+        ("    let done = match (n) { 0 => true, else => false }", [
             ("match", "keyword.conditional"),
+            ("=>", "operator"),
             ("true", "boolean"),
         ]),
         ("    defer close(move file)", [
@@ -107,15 +111,15 @@ CASES = {
             ("move", "keyword.modifier"),
         ]),
         ("    run(limit = 3)", [("limit", "variable.parameter")]),
-        ("    let p = point.{x = 1.0}", [("x", "variable.member")]),
+        ("    let p = point{x = 1.0}", [("x", "variable.member")]),
         ("    let t = async fetch(url)", [
             ("async", "keyword.coroutine"),
             ("fetch", "function.call"),
         ]),
         ("    let page = t.await?", [("await", "keyword.coroutine")]),
-        ("    select { r = t => r else => none }", [
-            ("select", "keyword.coroutine"),
-            ("else", "keyword.conditional"),
+        ("    let pages = @all({async a(), async b()})", [
+            ("@all", "function.builtin"),
+            ("async", 2, "keyword.coroutine"),
         ]),
         ("}", []),
     ],

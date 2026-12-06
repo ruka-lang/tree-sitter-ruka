@@ -7,6 +7,10 @@
 // - String content. Comments are extras and so are valid at every token
 //   boundary, including just inside a string; scanning string content here
 //   lets the scanner know it is in a string and not read `"/* x"` as a comment.
+// - The `{` of a typed literal (`point {x = 1.0}`). It must be on the same
+//   line as its type prefix: newlines separate statements but are whitespace
+//   to the parser, so a literal that starts the next statement would
+//   otherwise attach to the expression above it.
 
 #include "tree_sitter/parser.h"
 
@@ -17,6 +21,7 @@ enum TokenType {
     DOC_COMMENT,
     STRING_CONTENT,
     MULTILINE_CONTENT,
+    SAME_LINE_BRACE,
     ERROR_SENTINEL,
 };
 
@@ -121,6 +126,16 @@ bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const
 
     if (valid_symbols[MULTILINE_CONTENT]) {
         return scan_string_content(lexer, false, MULTILINE_CONTENT);
+    }
+
+    if (valid_symbols[SAME_LINE_BRACE]) {
+        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') skip(lexer);
+
+        if (lexer->lookahead == '{') {
+            advance(lexer);
+            lexer->result_symbol = SAME_LINE_BRACE;
+            return true;
+        }
     }
 
     if (valid_symbols[BLOCK_COMMENT] || valid_symbols[DOC_COMMENT]) {

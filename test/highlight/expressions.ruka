@@ -15,11 +15,14 @@ const main = () {
 //              ^ constructor
 //                      ^ keyword.operator
 //                         ^ constructor
-    let x = @cast(n) catch e => return err(e)
+    let x = @cast(n) catch (e) return err(e)
 //          ^ function.builtin
 //                   ^ keyword.exception
-//                              ^ keyword.return
-//                                     ^ constructor
+//                             ^ keyword.return
+//                                    ^ constructor
+    let led = @board.leds
+//            ^ variable.builtin
+//                   ^ variable.member
     outer: for (i in 0..10) {
 //  ^ label
 //         ^ keyword.repeat
@@ -31,22 +34,23 @@ const main = () {
 //                              ^ keyword.conditional
 //                                   ^ keyword.repeat
     }
-    let done = match (n) { 0 => true else => false }
+    let done = match (n) { 0 => true, else => false }
 //             ^ keyword.conditional
+//                           ^ operator
 //                              ^ boolean
     defer close(move file)
 //  ^ keyword
 //              ^ keyword.modifier
     run(limit = 3)
 //      ^ variable.parameter
-    let p = point.{x = 1.0}
-//                 ^ variable.member
+    let p = point{x = 1.0}
+//                ^ variable.member
     let t = async fetch(url)
 //          ^ keyword.coroutine
 //                ^ function.call
     let page = t.await?
 //               ^ keyword.coroutine
-    select { r = t => r else => none }
-//  ^ keyword.coroutine
-//                      ^ keyword.conditional
+    let pages = @all({async a(), async b()})
+//              ^ function.builtin
+//                               ^ keyword.coroutine
 }

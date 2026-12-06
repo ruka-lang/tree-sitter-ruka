@@ -3,9 +3,9 @@ Record type
 ==================
 
 const config = record {
-    width: u32 = 800
-    title: string
-    private retries: int = 3
+    width: u32 = 800,
+    title: string,
+    private retries: int = 3,
 }
 
 ---
@@ -50,13 +50,13 @@ Variant types
 ==================
 
 const shape = variant {
-    circle: f64
-    rect: record { w: f64, h: f64 }
-    empty
+    circle: f64,
+    rect: record { w: f64, h: f64 },
+    empty,
 }
 
 const opcode = variant(u8) {
-    load = 0x01
+    load = 0x01,
     halt = 0xFF
 }
 
@@ -96,9 +96,9 @@ Interface type
 ==================
 
 const drawable = interface {
-    shape
-    area(self): () -> f64
-    next(var self): () -> ?item
+    shape,
+    area(self): () -> f64,
+    next(var self): () -> ?item,
 }
 
 ---

@@ -1,0 +1,141 @@
+==================
+A literal at the start of a statement
+==================
+
+const divmod = (a: int, b: int) {
+    let rem = a % b
+
+    {quot, rem}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier))
+        (parameter
+          name: (identifier)
+          type: (type_identifier)))
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (binary_expression
+            left: (identifier)
+            right: (identifier)))
+        (data_literal
+          (identifier)
+          (identifier))))))
+
+==================
+Match arm bodies: a comma makes a literal, otherwise a block
+==================
+
+const f = (s) {
+    match (s) {
+        a => {x, y},
+        b => {
+            count = count + 1
+        },
+        else => 0
+    }
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)))
+      body: (block
+        (match_expression
+          value: (identifier)
+          (match_arm
+            pattern: (identifier)
+            body: (data_literal
+              (identifier)
+              (identifier)))
+          (match_arm
+            pattern: (identifier)
+            body: (block
+              (assignment
+                left: (identifier)
+                right: (binary_expression
+                  left: (identifier)
+                  right: (integer)))))
+          (match_arm
+            body: (integer)))))))
+
+==================
+Prelude functions and values
+==================
+
+const main = () {
+    @println("hi")
+    let led = @board.leds[0]
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (call_expression
+          function: (prelude_identifier)
+          arguments: (arguments
+            (string
+              (string_content))))
+        (local_declaration
+          pattern: (identifier)
+          value: (index_expression
+            value: (field_expression
+              value: (prelude_identifier)
+              field: (identifier))
+            index: (integer)))))))
+
+==================
+A type prefix may be separated from its literal by spaces
+==================
+
+const main = () {
+    let p = point {x = 1.0, y = 2.0}
+    let bytes = [..]u8 {1, 2}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters)
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          value: (typed_literal
+            type: (identifier)
+            value: (data_literal
+              (field_initializer
+                name: (identifier)
+                value: (float))
+              (field_initializer
+                name: (identifier)
+                value: (float)))))
+        (local_declaration
+          pattern: (identifier)
+          value: (typed_literal
+            type: (array_type
+              element: (type_identifier))
+            value: (data_literal
+              (integer)
+              (integer))))))))

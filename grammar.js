@@ -9,8 +9,13 @@
  *   parsed as expressions. Every pattern form there (`some(x)`, `.{a, b}`,
  *   `'a' or 'e'`, `x as y`, open ranges) is also expression syntax, which
  *   avoids a pattern/expression ambiguity the parser can't settle early.
- * - Trailing functions (`xs.map() (x) => …`) parse as a call followed by a
- *   function expression, which highlights identically.
+ * - Destructuring patterns in declarations (`let {x, y} = p`) are parsed as
+ *   data literals for the same reason.
+ * - Braces that could be a block or a one-item literal are read as a block
+ *   wherever a block is allowed.
+ * - A typed literal's `{` must be on the same line as its type prefix
+ *   (`point {…}`), which the external scanner checks, because this parser
+ *   does not otherwise see the newline that separates statements.
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -50,15 +55,6 @@ function commaSep(rule) {
   return optional(seq(rule, repeat(seq(',', rule)), optional(',')));
 }
 
-/**
- * Items separated by commas or newlines. Newlines are whitespace to the
- * parser, so a comma is simply optional after each item.
- * @param {RuleOrLiteral} rule
- */
-function memberList(rule) {
-  return repeat(seq(rule, optional(',')));
-}
-
 module.exports = grammar({
   name: 'ruka',
 
@@ -67,6 +63,8 @@ module.exports = grammar({
     $.doc_comment,
     $._string_content,
     $._multiline_content,
+    // The `{` of a typed literal: one on the same line as its type prefix.
+    $._same_line_brace,
     // Never produced; valid only during error recovery, when the scanner
     // should stay out of the way.
     $._error_sentinel,
@@ -78,6 +76,12 @@ module.exports = grammar({
 
   conflicts: $ => [
     [$.parameter, $._expression],
+    [$._error_binding, $._expression, $.parameter],
+    [$.block, $.data_literal],
+    [$._expression, $.field_initializer],
+    [$._statement, $._data_item],
+    [$._declaration_pattern, $.label],
+    [$._declaration_pattern, $._expression],
     [$.function_expression],
     [$.call_expression],
     [$.interface_method, $._type_name],
@@ -94,7 +98,7 @@ module.exports = grammar({
       choice('const', 'private', 'override'),
       choice(
         seq(field('name', $.identifier), optional(field('receiver', $.receiver))),
-        field('pattern', $.destructure_pattern),
+        field('pattern', $.data_literal),
       ),
       optional(seq(':', field('type', $._type))),
       '=',
@@ -120,29 +124,16 @@ module.exports = grammar({
       field('body', $.block),
     ),
 
-    _declaration_pattern: $ => choice($.identifier, $.destructure_pattern),
-
-    destructure_pattern: $ => seq(
-      '.{',
-      memberList(choice(
-        seq(optional(choice('var', 'local')), $.identifier),
-        $.as_pattern,
-        $.destructure_pattern,
-      )),
-      '}',
-    ),
-
-    as_pattern: $ => seq(
-      choice($.identifier, $.destructure_pattern),
-      'as',
-      $._declaration_pattern,
-    ),
+    // A destructuring pattern (`{x, var y}`, `{pow as power}`) is written
+    // exactly like a data literal, so it is parsed as one.
+    _declaration_pattern: $ => choice($.identifier, $.data_literal),
 
     // ---------------------------------------------------------------------
     // Statements
     // ---------------------------------------------------------------------
 
-    block: $ => seq('{', repeat($._statement), '}'),
+    // Preferred over a literal wherever both parse; see the header comment.
+    block: $ => prec.dynamic(1, seq('{', repeat($._statement), '}')),
 
     _statement: $ => choice(
       $.local_declaration,
@@ -173,21 +164,25 @@ module.exports = grammar({
 
     errdefer_statement: $ => seq(
       'errdefer',
-      optional(seq(field('error', $.identifier), '=>')),
+      optional($._error_binding),
       $._expression,
     ),
 
-    // `=> expr` or a block. An arrow body may also hold a single assignment.
-    _body: $ => choice(
-      seq('=>', choice($._expression, $.assignment)),
-      $.block,
-    ),
+    // `(e)` after `catch` or `errdefer`. It reads the same as a parenthesized
+    // name, so it is preferred only when more code follows it.
+    _error_binding: $ => prec.dynamic(1, seq('(', field('error', $.identifier), ')')),
 
-    // `if`, `while`, and `for` close their head with `)`, so their branches
-    // need no marker. A block is itself an expression. The rule that one
+    // `if`, `while`, `for`, and `catch` take a block or a single expression.
+    // Braces here are a block by the spec; a block and a one-item literal read
+    // the same, so the block is preferred when both parse. The rule that one
     // if/else chain uses only blocks or only expressions is left to the
-    // compiler; the parser accepts both.
-    _branch: $ => choice($._expression, $.assignment),
+    // compiler.
+    _branch: $ => choice($.block, $._expression, $.assignment),
+
+    // After a match arm's `=>`, braces holding a top-level comma are a
+    // literal and anything else is a block. Only a literal parses with a
+    // comma, so preferring the block gives exactly that rule.
+    _arm_body: $ => choice($.block, $._expression, $.assignment),
 
     // ---------------------------------------------------------------------
     // Expressions
@@ -196,7 +191,7 @@ module.exports = grammar({
     _expression: $ => choice(
       $.identifier,
       $.self,
-      $.builtin_identifier,
+      $.prelude_identifier,
       $.integer,
       $.float,
       $.boolean,
@@ -206,10 +201,8 @@ module.exports = grammar({
       $.data_literal,
       $.typed_literal,
       $.function_expression,
-      $.block,
       $.if_expression,
       $.match_expression,
-      $.select_expression,
       $.while_expression,
       $.for_expression,
       $.return_expression,
@@ -281,20 +274,16 @@ module.exports = grammar({
     catch_expression: $ => prec.right(PREC.or, seq(
       field('value', $._expression),
       'catch',
-      optional(field('error', $.identifier)),
-      field('body', $._body),
+      optional($._error_binding),
+      field('body', $._branch),
     )),
 
-    // A trailing function follows the argument list. A call followed by a
-    // block on the next line could also be two statements, so the trailing
-    // block is preferred only when both readings parse.
+    // A trailing function follows the argument list and always writes its
+    // parameter list: `timed() () { … }`.
     call_expression: $ => prec(PREC.postfix, seq(
       field('function', $._expression),
       field('arguments', $.arguments),
-      optional(field('trailing', choice(
-        $.function_expression,
-        prec.dynamic(1, $.block),
-      ))),
+      optional(field('trailing', $.function_expression)),
     )),
 
     arguments: $ => seq('(', commaSep($._argument), ')'),
@@ -330,18 +319,21 @@ module.exports = grammar({
 
     unwrap_expression: $ => prec(PREC.postfix, seq($._expression, '!')),
 
+    // The literal's `{` must be on the same line as its type prefix. Newlines
+    // are whitespace to this parser, so without that a literal starting a
+    // statement would attach to the expression on the line above.
     typed_literal: $ => prec(PREC.postfix, seq(
       field('type', choice($._expression, $.array_type)),
-      field('value', $.data_literal),
+      field('value', alias($._attached_data_literal, $.data_literal)),
     )),
 
-    data_literal: $ => seq(
-      '.{',
-      memberList(choice(
-        $.field_initializer,
-        seq(optional(choice('var', 'local')), $._expression),
-      )),
-      '}',
+    data_literal: $ => seq('{', commaSep($._data_item), '}'),
+
+    _attached_data_literal: $ => seq(alias($._same_line_brace, '{'), commaSep($._data_item), '}'),
+
+    _data_item: $ => choice(
+      $.field_initializer,
+      seq(optional(choice('var', 'local')), $._expression),
     ),
 
     field_initializer: $ => seq(
@@ -354,7 +346,7 @@ module.exports = grammar({
       optional('move'),
       field('parameters', $.parameters),
       optional(seq(':', field('return_type', $._type))),
-      field('body', $._body),
+      field('body', $.block),
     )),
 
     parameters: $ => seq('(', commaSep($.parameter), ')'),
@@ -419,34 +411,19 @@ module.exports = grammar({
       field('value', $._expression),
       ')',
       '{',
-      repeat($.match_arm),
+      commaSep($.match_arm),
       '}',
     ),
 
-    match_arm: $ => prec.right(choice(
+    match_arm: $ => choice(
       seq(
         field('pattern', $._expression),
         optional(seq('if', field('guard', $._expression))),
-        field('body', $._body),
+        '=>',
+        field('body', $._arm_body),
       ),
-      seq('else', field('body', $._body)),
-    )),
-
-    select_expression: $ => seq(
-      'select',
-      '{',
-      repeat($.select_arm),
-      '}',
+      seq('else', '=>', field('body', $._arm_body)),
     ),
-
-    select_arm: $ => prec.right(choice(
-      seq(
-        optional(seq(field('pattern', $._expression), '=')),
-        field('task', $._expression),
-        field('body', $._body),
-      ),
-      seq('else', field('body', $._body)),
-    )),
 
     return_expression: $ => prec.right(seq('return', optional($._expression))),
 
@@ -514,7 +491,7 @@ module.exports = grammar({
 
     constraint_type: $ => prec.left(TYPE_PREC.constraint, seq($._type, 'and', $._type)),
 
-    record_type: $ => seq('record', '{', memberList($.record_field), '}'),
+    record_type: $ => seq('record', '{', commaSep($.record_field), '}'),
 
     record_field: $ => seq(
       optional('private'),
@@ -528,7 +505,7 @@ module.exports = grammar({
       'variant',
       optional(seq('(', field('backing', $._type), ')')),
       '{',
-      memberList($.variant_tag),
+      commaSep($.variant_tag),
       '}',
     ),
 
@@ -541,7 +518,7 @@ module.exports = grammar({
     interface_type: $ => seq(
       'interface',
       '{',
-      memberList(choice($.interface_method, $._type)),
+      commaSep(choice($.interface_method, $._type)),
       '}',
     ),
 
@@ -561,7 +538,7 @@ module.exports = grammar({
 
     identifier: _ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
-    builtin_identifier: _ => /@[a-zA-Z_][a-zA-Z0-9_]*/,
+    prelude_identifier: _ => /@[a-zA-Z_][a-zA-Z0-9_]*/,
 
     self: _ => 'self',
 

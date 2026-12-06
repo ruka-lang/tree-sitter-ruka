@@ -165,15 +165,18 @@ const main = () {
 Match
 ==================
 
-const area = (s: shape): f64 => match (s) {
-    circle(r) => 3.14 * r * r
-    rect(.{w, h}) => w * h
-    'a' or 'e' => 1.0
-    n if n > 10 => 2.0
-    100.. {
-        3.0
+const area = (s: shape): f64 {
+    match (s) {
+        circle(r) => 3.14 * r * r,
+        rect({w, h}) => w * h,
+        'a' or 'e' => 1.0,
+        n if n > 10 => 2.0,
+        100.. => {
+            log(s)
+            3.0
+        },
+        else => 0.0,
     }
-    else => 0.0
 }
 
 ---
@@ -187,43 +190,48 @@ const area = (s: shape): f64 => match (s) {
           name: (identifier)
           type: (type_identifier)))
       return_type: (type_identifier)
-      body: (match_expression
-        value: (identifier)
-        (match_arm
-          pattern: (call_expression
-            function: (identifier)
-            arguments: (arguments
-              (identifier)))
-          body: (binary_expression
-            left: (binary_expression
-              left: (float)
-              right: (identifier))
-            right: (identifier)))
-        (match_arm
-          pattern: (call_expression
-            function: (identifier)
-            arguments: (arguments
-              (data_literal
-                (identifier)
-                (identifier))))
-          body: (binary_expression
-            left: (identifier)
-            right: (identifier)))
-        (match_arm
-          pattern: (binary_expression
-            left: (character)
-            right: (character))
-          body: (float))
-        (match_arm
-          pattern: (identifier)
-          guard: (binary_expression
-            left: (identifier)
-            right: (integer))
-          body: (float))
-        (match_arm
-          pattern: (range_expression
-            (integer))
-          body: (block
-            (float)))
-        (match_arm
-          body: (float))))))
+      body: (block
+        (match_expression
+          value: (identifier)
+          (match_arm
+            pattern: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))
+            body: (binary_expression
+              left: (binary_expression
+                left: (float)
+                right: (identifier))
+              right: (identifier)))
+          (match_arm
+            pattern: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (data_literal
+                  (identifier)
+                  (identifier))))
+            body: (binary_expression
+              left: (identifier)
+              right: (identifier)))
+          (match_arm
+            pattern: (binary_expression
+              left: (character)
+              right: (character))
+            body: (float))
+          (match_arm
+            pattern: (identifier)
+            guard: (binary_expression
+              left: (identifier)
+              right: (integer))
+            body: (float))
+          (match_arm
+            pattern: (range_expression
+              (integer))
+            body: (block
+              (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  (identifier)))
+              (float)))
+          (match_arm
+            body: (float)))))))

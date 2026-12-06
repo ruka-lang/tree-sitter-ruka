@@ -29,15 +29,12 @@ const main = () {
               (identifier))))))))
 
 ==================
-Select
+Awaiting several tasks
 ==================
 
 const main = () {
-    select {
-        ok(page) = primary => page
-        timeout(5000) => fallback
-        else => none
-    }
+    let pages = @all({async fetch(a), async fetch(b)})
+    if (some(result) = @timeout(request, 5000)) show(result)
 }
 
 ---
@@ -48,19 +45,34 @@ const main = () {
     value: (function_expression
       parameters: (parameters)
       body: (block
-        (select_expression
-          (select_arm
+        (local_declaration
+          pattern: (identifier)
+          value: (call_expression
+            function: (prelude_identifier)
+            arguments: (arguments
+              (data_literal
+                (async_expression
+                  (call_expression
+                    function: (identifier)
+                    arguments: (arguments
+                      (identifier))))
+                (async_expression
+                  (call_expression
+                    function: (identifier)
+                    arguments: (arguments
+                      (identifier))))))))
+        (if_expression
+          condition: (pattern_condition
             pattern: (call_expression
               function: (identifier)
               arguments: (arguments
                 (identifier)))
-            task: (identifier)
-            body: (identifier))
-          (select_arm
-            task: (call_expression
-              function: (identifier)
+            value: (call_expression
+              function: (prelude_identifier)
               arguments: (arguments
-                (integer)))
-            body: (identifier))
-          (select_arm
-            body: (identifier)))))))
+                (identifier)
+                (integer))))
+          consequence: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              (identifier))))))))

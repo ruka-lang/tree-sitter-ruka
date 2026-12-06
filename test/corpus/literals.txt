@@ -2,7 +2,7 @@
 Numbers
 ==================
 
-const a = .{42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9}
+const a = {42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9}
 
 ---
 
@@ -23,7 +23,7 @@ const a = .{42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9}
 Characters and booleans
 ==================
 
-const a = .{'a', '\n', '\u{1F600}', true, false, void}
+const a = {'a', '\n', '\u{1F600}', true, false, void}
 
 ---
 
@@ -93,13 +93,13 @@ Record and array literals
 ==================
 
 const main = () {
-    let p = point.{x = 1.0, y = 2.0}
-    let q: point = .{
-        x
-        y = 0.0
+    let p = point{x = 1.0, y = 2.0}
+    let q: point = {
+        x,
+        y = 0.0,
     }
-    let bytes = [..]u8.{1, 2}
-    let pair = [].{1, 2}
+    let bytes = [..]u8{1, 2}
+    let pair = []{1, 2}
 }
 
 ---

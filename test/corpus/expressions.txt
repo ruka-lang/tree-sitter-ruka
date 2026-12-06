@@ -75,7 +75,7 @@ Call-site markers and closures
 const main = () {
     bump(var q)
     consume(move data)
-    let cleanup = move () => file.close()
+    let cleanup = move () { file.close() }
 }
 
 ---
@@ -98,11 +98,12 @@ const main = () {
           pattern: (identifier)
           value: (function_expression
             parameters: (parameters)
-            body: (call_expression
-              function: (field_expression
-                value: (identifier)
-                field: (identifier))
-              arguments: (arguments))))))))
+            body: (block
+              (call_expression
+                function: (field_expression
+                  value: (identifier)
+                  field: (identifier))
+                arguments: (arguments)))))))))
 
 ==================
 Catch and option fallback
@@ -110,12 +111,13 @@ Catch and option fallback
 
 const main = () {
     let port = find("port") or 8080
-    let n = parse(text) catch e {
-        println("bad: {e}")
+    let n = parse(text) catch (e) {
+        @println("bad: {e}")
         0
     }
     let line = next() or return
-    let v = parse(s) catch => continue
+    let v = parse(s) catch continue
+    let w = parse(s) catch 0
 }
 
 ---
@@ -145,7 +147,7 @@ const main = () {
             error: (identifier)
             body: (block
               (call_expression
-                function: (identifier)
+                function: (prelude_identifier)
                 arguments: (arguments
                   (string
                     (string_content)
@@ -166,7 +168,15 @@ const main = () {
               function: (identifier)
               arguments: (arguments
                 (identifier)))
-            body: (continue_expression)))))))
+            body: (continue_expression)))
+        (local_declaration
+          pattern: (identifier)
+          value: (catch_expression
+            value: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))
+            body: (integer)))))))
 
 ==================
 Defer and errdefer
@@ -175,7 +185,8 @@ Defer and errdefer
 const save = (path: string): !void {
     let file = std.fs.create(path)?
     defer file.close()
-    errdefer e => log(e)
+    errdefer (e) log(e)
+    errdefer cleanup()
 }
 
 ---
@@ -213,21 +224,25 @@ const save = (path: string): !void {
           (call_expression
             function: (identifier)
             arguments: (arguments
-              (identifier))))))))
+              (identifier))))
+        (errdefer_statement
+          (call_expression
+            function: (identifier)
+            arguments: (arguments)))))))
 
 ==================
 Trailing functions
 ==================
 
 const main = () {
-    let doubled = xs.map() (x) => x * 2
-    timed() {
+    let doubled = xs.map() (x) { x * 2 }
+    timed() () {
         work()
     }
     if (ready()) {
         go()
     }
-    if (items.any() (x) => x > 3) {
+    if (items.any() (x) { x > 3 }) {
         go()
     }
 }
@@ -251,16 +266,19 @@ const main = () {
               parameters: (parameters
                 (parameter
                   name: (identifier)))
-              body: (binary_expression
-                left: (identifier)
-                right: (integer)))))
+              body: (block
+                (binary_expression
+                  left: (identifier)
+                  right: (integer))))))
         (call_expression
           function: (identifier)
           arguments: (arguments)
-          trailing: (block
-            (call_expression
-              function: (identifier)
-              arguments: (arguments))))
+          trailing: (function_expression
+            parameters: (parameters)
+            body: (block
+              (call_expression
+                function: (identifier)
+                arguments: (arguments)))))
         (if_expression
           condition: (call_expression
             function: (identifier)
@@ -279,9 +297,10 @@ const main = () {
               parameters: (parameters
                 (parameter
                   name: (identifier)))
-              body: (binary_expression
-                left: (identifier)
-                right: (integer))))
+              body: (block
+                (binary_expression
+                  left: (identifier)
+                  right: (integer)))))
           consequence: (block
             (call_expression
               function: (identifier)

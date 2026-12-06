@@ -6,22 +6,21 @@ const point = record { x: f64, y: f64 }
 //            ^ keyword.type
 //                     ^ variable.member
 //                        ^ type.builtin
-const length (self) = (): f64 => self.x
+const length (self) = (): f64 { self.x }
 //    ^ function.method
 //            ^ variable.builtin
-//                            ^ operator
-//                                    ^ variable.member
-private helper = (~name: string, var n: int): int => n
+//                                   ^ variable.member
+private helper = (~name: string, var n: int): int { n }
 // <- keyword.modifier
 //      ^ function
 //                 ^ variable.parameter
 //                       ^ type.builtin
 //                               ^ keyword
 //                                   ^ variable.parameter
-const new (point) = (x: f64): point => point.{x}
+const new (point) = (x: f64): point { point{x} }
 //    ^ function
 //         ^ type
-//                                          ^ punctuation.bracket
+//                                         ^ punctuation.bracket
 const shape = variant { circle: f64, empty }
 //            ^ keyword.type
 //                      ^ constructor
