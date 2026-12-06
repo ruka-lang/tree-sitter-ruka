@@ -63,7 +63,11 @@ CASES = {
         ("const main = () {", []),
         ('    let name = "hi {who}\\n"', [
             ("let", "keyword"),
+            ("hi", "string"),
             ("{", "punctuation.special"),
+            # The interpolated `who` is plain code with no highlight, which
+            # these assertions cannot state; only the string's own text is
+            # captured as a string.
             ("\\n", "string.escape"),
         ]),
         ("    local var n: u8 = 0xff", [

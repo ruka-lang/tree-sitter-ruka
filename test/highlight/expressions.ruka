@@ -1,6 +1,7 @@
 const main = () {
     let name = "hi {who}\n"
 //  ^ keyword
+//              ^ string
 //                 ^ punctuation.special
 //                      ^ string.escape
     local var n: u8 = 0xff

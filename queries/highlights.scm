@@ -24,9 +24,15 @@
 
 (character) @character
 
-(string) @string
+; Only a string's own text and delimiters are string-coloured, so an
+; interpolated expression is highlighted as the code it is.
+(string_content) @string
 
-(multiline_string) @string
+(string "\"" @string)
+
+(multiline_string "|\"" @string)
+
+(multiline_line "|" @string)
 
 (escape_sequence) @string.escape
 
