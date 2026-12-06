@@ -183,6 +183,10 @@
             "named": true
           },
           {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
             "type": "record_type",
             "named": true
           },
@@ -2148,6 +2152,10 @@
           "named": true
         },
         {
+          "type": "prelude_type",
+          "named": true
+        },
+        {
           "type": "record_type",
           "named": true
         },
@@ -2381,6 +2389,10 @@
           },
           {
             "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
             "named": true
           },
           {
@@ -3828,6 +3840,10 @@
             "named": true
           },
           {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
             "type": "record_type",
             "named": true
           },
@@ -3884,6 +3900,10 @@
             "named": true
           },
           {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
             "type": "record_type",
             "named": true
           },
@@ -3936,6 +3956,10 @@
         },
         {
           "type": "option_type",
+          "named": true
+        },
+        {
+          "type": "prelude_type",
           "named": true
         },
         {
@@ -4659,6 +4683,10 @@
           "named": true
         },
         {
+          "type": "prelude_type",
+          "named": true
+        },
+        {
           "type": "record_type",
           "named": true
         },
@@ -4897,6 +4925,10 @@
           },
           {
             "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
             "named": true
           },
           {
@@ -5902,6 +5934,10 @@
             "named": true
           },
           {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
             "type": "record_type",
             "named": true
           },
@@ -5955,6 +5991,10 @@
         },
         {
           "type": "option_type",
+          "named": true
+        },
+        {
+          "type": "prelude_type",
           "named": true
         },
         {
@@ -6020,6 +6060,10 @@
           },
           {
             "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
             "named": true
           },
           {
@@ -6499,6 +6543,25 @@
     }
   },
   {
+    "type": "prelude_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "arguments",
+          "named": true
+        },
+        {
+          "type": "prelude_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "range_expression",
     "named": true,
     "fields": {},
@@ -6675,6 +6738,10 @@
           },
           {
             "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
             "named": true
           },
           {
@@ -6896,6 +6963,10 @@
             "named": true
           },
           {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
             "type": "record_type",
             "named": true
           },
@@ -6964,6 +7035,10 @@
         },
         {
           "type": "option_type",
+          "named": true
+        },
+        {
+          "type": "prelude_type",
           "named": true
         },
         {
@@ -7401,6 +7476,10 @@
         },
         {
           "type": "option_type",
+          "named": true
+        },
+        {
+          "type": "prelude_type",
           "named": true
         },
         {
@@ -7925,6 +8004,10 @@
             "named": true
           },
           {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
             "type": "record_type",
             "named": true
           },
@@ -8120,6 +8203,10 @@
           },
           {
             "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
             "named": true
           },
           {

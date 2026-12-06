@@ -11,6 +11,8 @@
 //   line as its type prefix: newlines separate statements but are whitespace
 //   to the parser, so a literal that starts the next statement would
 //   otherwise attach to the expression above it.
+// - A zero-width marker before a `(` or `[` on the same line, for the same
+//   reason: a call's `(` and an index's `[` must not start a line.
 
 #include "tree_sitter/parser.h"
 
@@ -22,6 +24,7 @@ enum TokenType {
     STRING_CONTENT,
     MULTILINE_CONTENT,
     SAME_LINE_BRACE,
+    SAME_LINE,
     ERROR_SENTINEL,
 };
 
@@ -128,12 +131,18 @@ bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const
         return scan_string_content(lexer, false, MULTILINE_CONTENT);
     }
 
-    if (valid_symbols[SAME_LINE_BRACE]) {
+    if (valid_symbols[SAME_LINE_BRACE] || valid_symbols[SAME_LINE]) {
         while (lexer->lookahead == ' ' || lexer->lookahead == '\t') skip(lexer);
 
-        if (lexer->lookahead == '{') {
+        if (valid_symbols[SAME_LINE_BRACE] && lexer->lookahead == '{') {
             advance(lexer);
             lexer->result_symbol = SAME_LINE_BRACE;
+            return true;
+        }
+
+        if (valid_symbols[SAME_LINE] && (lexer->lookahead == '(' || lexer->lookahead == '[')) {
+            lexer->mark_end(lexer);
+            lexer->result_symbol = SAME_LINE;
             return true;
         }
     }

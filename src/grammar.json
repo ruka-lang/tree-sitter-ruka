@@ -457,6 +457,18 @@
         "type": "SEQ",
         "members": [
           {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_same_line"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
             "type": "STRING",
             "value": "("
           },
@@ -653,6 +665,18 @@
     "parenthesized_expression": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_same_line"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
         {
           "type": "STRING",
           "value": "("
@@ -1356,6 +1380,10 @@
             }
           },
           {
+            "type": "SYMBOL",
+            "name": "_same_line"
+          },
+          {
             "type": "FIELD",
             "name": "arguments",
             "content": {
@@ -1367,12 +1395,21 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "FIELD",
-                "name": "trailing",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "function_expression"
-                }
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_same_line"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "trailing",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "function_expression"
+                    }
+                  }
+                ]
               },
               {
                 "type": "BLANK"
@@ -1567,6 +1604,10 @@
               "type": "SYMBOL",
               "name": "_expression"
             }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_same_line"
           },
           {
             "type": "STRING",
@@ -1910,6 +1951,18 @@
     "parameters": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_same_line"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
         {
           "type": "STRING",
           "value": "("
@@ -2552,6 +2605,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "prelude_type"
+        },
+        {
+          "type": "SYMBOL",
           "name": "option_type"
         },
         {
@@ -2635,6 +2692,19 @@
           }
         ]
       }
+    },
+    "prelude_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "prelude_identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "arguments"
+        }
+      ]
     },
     "type_arguments": {
       "type": "SEQ",
@@ -2761,6 +2831,18 @@
         "type": "SEQ",
         "members": [
           {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_same_line"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
             "type": "STRING",
             "value": "["
           },
@@ -2818,6 +2900,18 @@
       "content": {
         "type": "SEQ",
         "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_same_line"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
           {
             "type": "STRING",
             "value": "("
@@ -3658,10 +3752,6 @@
       "label"
     ],
     [
-      "_declaration_pattern",
-      "_expression"
-    ],
-    [
       "function_expression"
     ],
     [
@@ -3693,6 +3783,10 @@
     {
       "type": "SYMBOL",
       "name": "_same_line_brace"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_same_line"
     },
     {
       "type": "SYMBOL",

@@ -41,6 +41,9 @@
 (call_expression
   function: (prelude_identifier) @function.builtin)
 
+(prelude_type
+  (prelude_identifier) @function.builtin)
+
 ((identifier) @constructor
   (#any-of? @constructor "some" "none" "ok" "err"))
 

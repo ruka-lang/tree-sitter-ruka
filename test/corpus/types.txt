@@ -181,3 +181,36 @@ const f = (
             (type_identifier)
             (type_identifier))))
       body: (block))))
+
+==================
+A prelude call as a type
+==================
+
+const widen = (const width: uint, value: @uint(width)): @uint(width + 1) {
+    value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (type_identifier))
+        (parameter
+          name: (identifier)
+          type: (prelude_type
+            (prelude_identifier)
+            (arguments
+              (identifier)))))
+      return_type: (prelude_type
+        (prelude_identifier)
+        (arguments
+          (binary_expression
+            left: (identifier)
+            right: (integer))))
+      body: (block
+        (identifier)))))

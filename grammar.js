@@ -65,6 +65,10 @@ module.exports = grammar({
     $._multiline_content,
     // The `{` of a typed literal: one on the same line as its type prefix.
     $._same_line_brace,
+    // Zero-width: the next token is a `(` or `[` on the same line. A call's
+    // `(`, an index's `[`, and a trailing function must follow it, so a `(`
+    // or `[` that starts a line begins a new statement.
+    $._same_line,
     // Never produced; valid only during error recovery, when the scanner
     // should stay out of the way.
     $._error_sentinel,
@@ -81,7 +85,6 @@ module.exports = grammar({
     [$._expression, $.field_initializer],
     [$._statement, $._data_item],
     [$._declaration_pattern, $.label],
-    [$._declaration_pattern, $._expression],
     [$.function_expression],
     [$.call_expression],
     [$.interface_method, $._type_name],
@@ -170,7 +173,7 @@ module.exports = grammar({
 
     // `(e)` after `catch` or `errdefer`. It reads the same as a parenthesized
     // name, so it is preferred only when more code follows it.
-    _error_binding: $ => prec.dynamic(1, seq('(', field('error', $.identifier), ')')),
+    _error_binding: $ => prec.dynamic(1, seq(optional($._same_line), '(', field('error', $.identifier), ')')),
 
     // `if`, `while`, `for`, and `catch` take a block or a single expression.
     // Braces here are a block by the spec; a block and a one-item literal read
@@ -225,7 +228,9 @@ module.exports = grammar({
       $.unwrap_expression,
     ),
 
-    parenthesized_expression: $ => seq('(', $._expression, ')'),
+    // Wherever a `(` or `[` can begin an expression the marker is accepted
+    // and ignored, so the scanner may emit it without knowing the context.
+    parenthesized_expression: $ => seq(optional($._same_line), '(', $._expression, ')'),
 
     unary_expression: $ => prec(PREC.unary, seq(choice('not', '-'), $._expression)),
 
@@ -282,8 +287,9 @@ module.exports = grammar({
     // parameter list: `timed() () { … }`.
     call_expression: $ => prec(PREC.postfix, seq(
       field('function', $._expression),
+      $._same_line,
       field('arguments', $.arguments),
-      optional(field('trailing', $.function_expression)),
+      optional(seq($._same_line, field('trailing', $.function_expression))),
     )),
 
     arguments: $ => seq('(', commaSep($._argument), ')'),
@@ -310,6 +316,7 @@ module.exports = grammar({
 
     index_expression: $ => prec(PREC.postfix, seq(
       field('value', $._expression),
+      $._same_line,
       '[',
       field('index', $._expression),
       ']',
@@ -349,7 +356,7 @@ module.exports = grammar({
       field('body', $.block),
     )),
 
-    parameters: $ => seq('(', commaSep($.parameter), ')'),
+    parameters: $ => seq(optional($._same_line), '(', commaSep($.parameter), ')'),
 
     parameter: $ => seq(
       optional('~'),
@@ -439,6 +446,7 @@ module.exports = grammar({
       $._type_name,
       $.scoped_type,
       $.generic_type,
+      $.prelude_type,
       $.option_type,
       $.result_type,
       $.array_type,
@@ -458,6 +466,9 @@ module.exports = grammar({
       $.type_arguments,
     )),
 
+    // A prelude function that builds a type: `@uint(width)`.
+    prelude_type: $ => seq($.prelude_identifier, $.arguments),
+
     type_arguments: $ => seq('(', commaSep($._type), ')'),
 
     option_type: $ => prec(TYPE_PREC.prefix, seq('?', $._type)),
@@ -468,6 +479,7 @@ module.exports = grammar({
     ),
 
     array_type: $ => prec.right(TYPE_PREC.prefix, seq(
+      optional($._same_line),
       '[',
       optional(choice('..', field('size', $._expression))),
       ']',
@@ -475,6 +487,7 @@ module.exports = grammar({
     )),
 
     function_type: $ => prec.right(seq(
+      optional($._same_line),
       '(',
       commaSep(choice($._type, $.named_type_parameter)),
       ')',
