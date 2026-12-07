@@ -51,8 +51,8 @@ CASES = {
             ("u8", "type.builtin"),
         ]),
         ('test "adds" {', [("test", "keyword"), ('"adds"', "string")]),
-        ("    std.testing.expect_eq(add(1, 2), 3) // done", [
-            ("expect_eq", "function.method.call"),
+        ("    std.check.equal(add(1, 2), 3) // done", [
+            ("equal", "function.method.call"),
             ("add", "function.call"),
             ("1", "number"),
             ("// done", "comment"),

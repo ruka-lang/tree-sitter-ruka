@@ -36,9 +36,9 @@ const maybe = (x: ?list(int), y: [..]u8) {}
 test "adds" {
 // <- keyword
 //   ^ string
-    std.testing.expect_eq(add(1, 2), 3) // done
-//              ^ function.method.call
-//                        ^ function.call
-//                            ^ number
-//                                      ^ comment
+    std.check.equal(add(1, 2), 3) // done
+//            ^ function.method.call
+//                  ^ function.call
+//                      ^ number
+//                                ^ comment
 }

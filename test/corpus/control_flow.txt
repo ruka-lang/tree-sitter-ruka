@@ -235,3 +235,86 @@ const area = (s: shape): f64 {
               (float)))
           (match_arm
             body: (float)))))))
+
+==================
+What follows a jump belongs to it only on its own line
+==================
+
+const main = () {
+    outer: while (true) {
+        let top = stack.pop() or break
+
+        total = total + top
+
+        if (done) return
+        finish()
+
+        if (top < 0) continue outer
+        if (top == 0) break outer top
+        if (top == 1) return top // one
+        if (top == 2) continue else wait()
+    }
+}
+
+---
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (while_expression
+          (label
+            (identifier))
+          (boolean)
+          (block
+            (local_declaration
+              (identifier)
+              (binary_expression
+                (call_expression
+                  (field_expression
+                    (identifier)
+                    (identifier))
+                  (arguments))
+                (break_expression)))
+            (assignment
+              (identifier)
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (if_expression
+              (identifier)
+              (return_expression))
+            (call_expression
+              (identifier)
+              (arguments))
+            (if_expression
+              (binary_expression
+                (identifier)
+                (integer))
+              (continue_expression
+                (identifier)))
+            (if_expression
+              (binary_expression
+                (identifier)
+                (integer))
+              (break_expression
+                (identifier)
+                (identifier)))
+            (if_expression
+              (binary_expression
+                (identifier)
+                (integer))
+              (return_expression
+                (identifier)))
+            (line_comment)
+            (if_expression
+              (binary_expression
+                (identifier)
+                (integer))
+              (continue_expression)
+              (else_clause
+                (call_expression
+                  (identifier)
+                  (arguments))))))))))

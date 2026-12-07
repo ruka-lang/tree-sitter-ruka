@@ -68,6 +68,12 @@
 (label
   (identifier) @label)
 
+(break_expression
+  label: (identifier) @label)
+
+(continue_expression
+  label: (identifier) @label)
+
 ; Declarations
 ; ------------
 

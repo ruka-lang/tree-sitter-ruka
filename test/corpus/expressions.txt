@@ -183,7 +183,7 @@ Defer and errdefer
 ==================
 
 const save = (path: string): !void {
-    let file = std.fs.create(path)?
+    let file = std.files.create(path)?
     defer file.close()
     errdefer (e) log(e)
     errdefer cleanup()

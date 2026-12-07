@@ -13,6 +13,9 @@
 //   otherwise attach to the expression above it.
 // - A zero-width marker before a `(` or `[` on the same line, for the same
 //   reason: a call's `(` and an index's `[` must not start a line.
+// - A zero-width marker after `return`, `break`, or `continue` when what
+//   follows on the same line can begin a value, so that the statement on the
+//   next line is not taken for the value.
 // - A `-` that is first on its line and attached to what follows (`-total`).
 //   It is a negation that starts a statement. With a space after it, a `-`
 //   that starts a line is a subtraction from the line above.
@@ -29,6 +32,7 @@ enum TokenType {
     SAME_LINE_BRACE,
     LINE_START_MINUS,
     SAME_LINE,
+    SAME_LINE_VALUE,
     ERROR_SENTINEL,
 };
 
@@ -122,6 +126,38 @@ static bool scan_block_comment(TSLexer *lexer, const bool *valid_symbols) {
     return valid_symbols[symbol];
 }
 
+// Whether what follows on this line can begin a value. Nothing is consumed:
+// the marker is zero-width, so the characters looked at are read again.
+static bool scan_same_line_value(TSLexer *lexer) {
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') skip(lexer);
+
+    lexer->mark_end(lexer);
+    lexer->result_symbol = SAME_LINE_VALUE;
+
+    int32_t next = lexer->lookahead;
+
+    if (lexer->eof(lexer) || next == '\n' || next == '\r') return false;
+    if (next == '}' || next == ')' || next == ']' || next == ',') return false;
+
+    // A comment ends the line as far as the value is concerned.
+    if (next == '/') {
+        advance(lexer);
+
+        return lexer->lookahead != '/' && lexer->lookahead != '*';
+    }
+
+    // `if (done) return else wait()`: the `else` belongs to the `if`.
+    const char *word = "else";
+
+    for (unsigned index = 0; word[index] != 0; index++) {
+        if (lexer->lookahead != (int32_t)word[index]) return true;
+
+        advance(lexer);
+    }
+
+    return iswalnum(lexer->lookahead) || lexer->lookahead == '_';
+}
+
 bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     (void)payload;
 
@@ -133,6 +169,13 @@ bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const
 
     if (valid_symbols[MULTILINE_CONTENT]) {
         return scan_string_content(lexer, false, MULTILINE_CONTENT);
+    }
+
+    if (valid_symbols[SAME_LINE_VALUE]) {
+        if (scan_same_line_value(lexer)) return true;
+
+        // Whatever comes next is then an ordinary token for the parser's own lexer.
+        return false;
     }
 
     if (valid_symbols[SAME_LINE_BRACE] || valid_symbols[SAME_LINE]) {

@@ -13,6 +13,8 @@
  *   data literals for the same reason.
  * - Braces that could be a block or a one-item literal are read as a block
  *   wherever a block is allowed.
+ * - What follows `return`, `break`, or `continue` belongs to it only on the
+ *   same line, which the external scanner checks as well.
  * - A typed literal's `{` must be on the same line as its type prefix
  *   (`point {…}`), which the external scanner checks, because this parser
  *   does not otherwise see the newline that separates statements.
@@ -73,6 +75,10 @@ module.exports = grammar({
     // `(`, an index's `[`, and a trailing function must follow it, so a `(`
     // or `[` that starts a line begins a new statement.
     $._same_line,
+    // Zero-width: something that can begin a value follows on the same line.
+    // The value of `return` and `break`, and the label of `continue`, must
+    // follow it, so the statement on the next line is not taken for one.
+    $._same_line_value,
     // Never produced; valid only during error recovery, when the scanner
     // should stay out of the way.
     $._error_sentinel,
@@ -455,11 +461,28 @@ module.exports = grammar({
       seq('else', '=>', field('body', $._arm_body)),
     ),
 
-    return_expression: $ => prec.right(seq('return', optional($._expression))),
+    return_expression: $ => prec.right(seq(
+      'return',
+      optional(seq($._same_line_value, $._expression)),
+    )),
 
-    break_expression: $ => prec.right(seq('break', optional($._expression))),
+    // `break outer value` reads `outer value` as one expression here, since
+    // only the checker knows whether a name is a label.
+    break_expression: $ => prec.right(seq(
+      'break',
+      optional(seq(
+        $._same_line_value,
+        choice(
+          $._expression,
+          seq(field('label', $.identifier), $._same_line_value, $._expression),
+        ),
+      )),
+    )),
 
-    continue_expression: _ => 'continue',
+    continue_expression: $ => prec.right(seq(
+      'continue',
+      optional(seq($._same_line_value, field('label', $.identifier))),
+    )),
 
     // ---------------------------------------------------------------------
     // Types

@@ -1499,7 +1499,18 @@
   {
     "type": "break_expression",
     "named": true,
-    "fields": {},
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": false,
@@ -2746,6 +2757,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "continue_expression",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -9291,8 +9318,8 @@
     "named": false
   },
   {
-    "type": "continue_expression",
-    "named": true
+    "type": "continue",
+    "named": false
   },
   {
     "type": "defer",

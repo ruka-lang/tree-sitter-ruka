@@ -223,7 +223,7 @@ Test declaration
 ==================
 
 test "add works" {
-    std.testing.expect_eq(add(1, 2), 3)
+    std.check.equal(add(1, 2), 3)
 }
 
 ---
