@@ -65,6 +65,10 @@ module.exports = grammar({
     $._multiline_content,
     // The `{` of a typed literal: one on the same line as its type prefix.
     $._same_line_brace,
+    // A `-` that is first on its line and attached to what follows it: a
+    // negation that starts a new statement, not a subtraction from the line
+    // above.
+    $._line_start_minus,
     // Zero-width: the next token is a `(` or `[` on the same line. A call's
     // `(`, an index's `[`, and a trailing function must follow it, so a `(`
     // or `[` that starts a line begins a new statement.
@@ -84,6 +88,7 @@ module.exports = grammar({
     [$.block, $.data_literal],
     [$._expression, $.field_initializer],
     [$._statement, $._data_item],
+    [$._statement, $.comprehension],
     [$._declaration_pattern, $.label],
     [$.function_expression],
     [$.call_expression],
@@ -163,29 +168,28 @@ module.exports = grammar({
       field('right', $._expression),
     )),
 
-    defer_statement: $ => seq('defer', $._expression),
+    defer_statement: $ => seq('defer', $._branch),
 
     errdefer_statement: $ => seq(
       'errdefer',
       optional($._error_binding),
-      $._expression,
+      $._branch,
     ),
 
     // `(e)` after `catch` or `errdefer`. It reads the same as a parenthesized
     // name, so it is preferred only when more code follows it.
     _error_binding: $ => prec.dynamic(1, seq(optional($._same_line), '(', field('error', $.identifier), ')')),
 
-    // `if`, `while`, `for`, and `catch` take a block or a single expression.
-    // Braces here are a block by the spec; a block and a one-item literal read
-    // the same, so the block is preferred when both parse. The rule that one
-    // if/else chain uses only blocks or only expressions is left to the
-    // compiler.
-    _branch: $ => choice($.block, $._expression, $.assignment),
+    // `if`, `while`, `for`, `catch`, `defer`, and `errdefer` take a block or a
+    // single expression. Braces here are a block by the spec; a block and a
+    // one-item literal read the same, so the block is preferred when both
+    // parse. An assignment is a statement, so it is written inside a block.
+    _branch: $ => choice($.block, $._expression),
 
     // After a match arm's `=>`, braces holding a top-level comma are a
     // literal and anything else is a block. Only a literal parses with a
     // comma, so preferring the block gives exactly that rule.
-    _arm_body: $ => choice($.block, $._expression, $.assignment),
+    _arm_body: $ => choice($.block, $._expression),
 
     // ---------------------------------------------------------------------
     // Expressions
@@ -232,7 +236,10 @@ module.exports = grammar({
     // and ignored, so the scanner may emit it without knowing the context.
     parenthesized_expression: $ => seq(optional($._same_line), '(', $._expression, ')'),
 
-    unary_expression: $ => prec(PREC.unary, seq(choice('not', '-'), $._expression)),
+    unary_expression: $ => prec(PREC.unary, seq(
+      choice('not', '-', alias($._line_start_minus, '-')),
+      $._expression,
+    )),
 
     // The operand must end in a call; the type checker enforces that, so
     // `async f(x)?` still parses and is reported as a type error.
@@ -334,9 +341,25 @@ module.exports = grammar({
       field('value', alias($._attached_data_literal, $.data_literal)),
     )),
 
-    data_literal: $ => seq('{', commaSep($._data_item), '}'),
+    data_literal: $ => seq('{', choice(commaSep($._data_item), $.comprehension), '}'),
 
-    _attached_data_literal: $ => seq(alias($._same_line_brace, '{'), commaSep($._data_item), '}'),
+    _attached_data_literal: $ => seq(
+      alias($._same_line_brace, '{'),
+      choice(commaSep($._data_item), $.comprehension),
+      '}',
+    ),
+
+    // Builds an array: the value once for each item, or for each item the
+    // filter keeps. The pattern is parsed as an expression, as in `for`.
+    comprehension: $ => seq(
+      field('value', $._expression),
+      'for',
+      '(',
+      optional(seq(field('pattern', $._expression), 'in')),
+      field('iterable', $._expression),
+      ')',
+      optional(seq('if', '(', field('filter', $._expression), ')')),
+    ),
 
     _data_item: $ => choice(
       $.field_initializer,

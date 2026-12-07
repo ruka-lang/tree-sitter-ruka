@@ -215,3 +215,130 @@ const h = (xs) {
           value: (data_literal
             (integer)
             (integer)))))))
+
+==================
+Comprehensions
+==================
+
+const f = () {
+    let squares = {x * x for (x in 0..10)}
+    let evens = {x for (x in numbers) if (x % 2 == 0)}
+    let zeros = [..]u8 {0 for (0..4)}
+}
+
+---
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (local_declaration
+          (identifier)
+          (data_literal
+            (comprehension
+              (binary_expression
+                (identifier)
+                (identifier))
+              (identifier)
+              (range_expression
+                (integer)
+                (integer)))))
+        (local_declaration
+          (identifier)
+          (data_literal
+            (comprehension
+              (identifier)
+              (identifier)
+              (identifier)
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (integer))
+                (integer)))))
+        (local_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (type_identifier))
+            (data_literal
+              (comprehension
+                (integer)
+                (range_expression
+                  (integer)
+                  (integer))))))))))
+
+==================
+Defer and errdefer take a block
+==================
+
+const f = () {
+    defer {
+        cache.flush()
+        cache.close()
+    }
+
+    errdefer (e) {
+        log(e)
+    }
+}
+
+---
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (defer_statement
+          (block
+            (call_expression
+              (field_expression
+                (identifier)
+                (identifier))
+              (arguments))
+            (call_expression
+              (field_expression
+                (identifier)
+                (identifier))
+              (arguments))))
+        (errdefer_statement
+          (identifier)
+          (block
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier)))))))))
+
+==================
+A minus that starts a line
+==================
+
+const f = () {
+    let total = 9
+    -total
+
+    let rest = total
+        - 1
+}
+
+---
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (local_declaration
+          (identifier)
+          (integer))
+        (unary_expression
+          (identifier))
+        (local_declaration
+          (identifier)
+          (binary_expression
+            (identifier)
+            (integer)))))))

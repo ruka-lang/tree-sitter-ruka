@@ -13,6 +13,9 @@
 //   otherwise attach to the expression above it.
 // - A zero-width marker before a `(` or `[` on the same line, for the same
 //   reason: a call's `(` and an index's `[` must not start a line.
+// - A `-` that is first on its line and attached to what follows (`-total`).
+//   It is a negation that starts a statement. With a space after it, a `-`
+//   that starts a line is a subtraction from the line above.
 
 #include "tree_sitter/parser.h"
 
@@ -24,6 +27,7 @@ enum TokenType {
     STRING_CONTENT,
     MULTILINE_CONTENT,
     SAME_LINE_BRACE,
+    LINE_START_MINUS,
     SAME_LINE,
     ERROR_SENTINEL,
 };
@@ -144,6 +148,27 @@ bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const
             lexer->mark_end(lexer);
             lexer->result_symbol = SAME_LINE;
             return true;
+        }
+    }
+
+    if (valid_symbols[LINE_START_MINUS]) {
+        bool crossed_line = false;
+
+        while (iswspace(lexer->lookahead)) {
+            if (lexer->lookahead == '\n') crossed_line = true;
+            skip(lexer);
+        }
+
+        if (crossed_line && lexer->lookahead == '-') {
+            advance(lexer);
+            lexer->mark_end(lexer);
+
+            // `->`, `-%`, and a `-` with a space after it are not negations.
+            int32_t next = lexer->lookahead;
+            bool is_attached = !iswspace(next) && next != '>' && next != '%' && !lexer->eof(lexer);
+
+            lexer->result_symbol = LINE_START_MINUS;
+            return is_attached;
         }
     }
 
