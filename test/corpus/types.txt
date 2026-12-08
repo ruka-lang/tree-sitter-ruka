@@ -212,3 +212,24 @@ const widen = (const width: uint, value: @uint(width)): @uint(width + 1) {
             right: (integer))))
       body: (block
         (identifier)))))
+
+==================
+A type reached through several names
+==================
+
+const show = (found: std.json.value) {}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (scoped_type
+            (identifier)
+            (identifier)
+            (type_identifier))))
+      body: (block))))

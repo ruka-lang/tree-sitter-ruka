@@ -506,7 +506,8 @@ module.exports = grammar({
 
     _type_name: $ => alias($.identifier, $.type_identifier),
 
-    scoped_type: $ => seq($.identifier, '.', $._type_name),
+    // A type reached through one name or several: `vector.t`, `std.json.value`.
+    scoped_type: $ => seq(repeat1(seq($.identifier, '.')), $._type_name),
 
     generic_type: $ => prec(TYPE_PREC.generic, seq(
       choice($._type_name, $.scoped_type),
