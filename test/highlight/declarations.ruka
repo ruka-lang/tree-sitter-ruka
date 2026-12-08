@@ -10,13 +10,13 @@ const length (self) = (): f64 { self.x }
 //    ^ function.method
 //            ^ variable.builtin
 //                                   ^ variable.member
-private helper = (~name: string, var n: int): int { n }
+private helper = (name: string, var n: int): int { n }
 // <- keyword.modifier
 //      ^ function
-//                 ^ variable.parameter
-//                       ^ type.builtin
-//                               ^ keyword
-//                                   ^ variable.parameter
+//                ^ variable.parameter
+//                      ^ type.builtin
+//                              ^ keyword
+//                                  ^ variable.parameter
 const new (point) = (x: f64): point { point{x} }
 //    ^ function
 //         ^ type

@@ -42,8 +42,9 @@ const main = () {
     defer close(move file)
 //  ^ keyword
 //              ^ keyword.modifier
-    run(limit = 3)
-//      ^ variable.parameter
+    run(var limit)
+//      ^ keyword
+//  ^ function.call
     let p = point{x = 1.0}
 //                ^ variable.member
     let t = async fetch(url)

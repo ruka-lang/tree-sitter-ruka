@@ -129,7 +129,7 @@ const f = (
     b: []u8,
     c: !u16,
     d: int!string,
-    e: (int, ~sep: string) -> string,
+    e: (int, string) -> string,
     g: std.map(string, int),
     h: shape and printable,
 ) {}
@@ -162,9 +162,7 @@ const f = (
           name: (identifier)
           type: (function_type
             (type_identifier)
-            (named_type_parameter
-              name: (identifier)
-              type: (type_identifier))
+            (type_identifier)
             return_type: (type_identifier)))
         (parameter
           name: (identifier)

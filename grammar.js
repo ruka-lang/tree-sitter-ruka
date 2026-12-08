@@ -108,15 +108,26 @@ module.exports = grammar({
     // Declarations
     // ---------------------------------------------------------------------
 
-    declaration: $ => seq(
-      choice('const', 'private', 'override'),
-      choice(
-        seq(field('name', $.identifier), optional(field('receiver', $.receiver))),
-        field('pattern', $.data_literal),
+    declaration: $ => choice(
+      seq(
+        choice('const', 'private', 'override'),
+        choice(
+          seq(field('name', $.identifier), optional(field('receiver', $.receiver))),
+          field('pattern', $.data_literal),
+        ),
+        optional(seq(':', field('type', $._type))),
+        '=',
+        field('value', $._expression),
       ),
-      optional(seq(':', field('type', $._type))),
-      '=',
-      field('value', $._expression),
+      // A variable of the file: `var`, or `private var`, and one name.
+      seq(
+        optional('private'),
+        'var',
+        field('name', $.identifier),
+        optional(seq(':', field('type', $._type))),
+        '=',
+        field('value', $._expression),
+      ),
     ),
 
     receiver: $ => seq(
@@ -307,16 +318,7 @@ module.exports = grammar({
 
     arguments: $ => seq('(', commaSep($._argument), ')'),
 
-    _argument: $ => choice(
-      $.named_argument,
-      seq(optional(choice('var', 'move')), $._expression),
-    ),
-
-    named_argument: $ => seq(
-      field('name', $.identifier),
-      '=',
-      field('value', $._expression),
-    ),
+    _argument: $ => seq(optional(choice('var', 'move')), $._expression),
 
     field_expression: $ => prec(PREC.postfix, seq(
       field('value', $._expression),
@@ -388,7 +390,6 @@ module.exports = grammar({
     parameters: $ => seq(optional($._same_line), '(', commaSep($.parameter), ')'),
 
     parameter: $ => seq(
-      optional('~'),
       repeat(choice('local', 'var', 'move', 'const')),
       field('name', $.identifier),
       optional(seq(':', field('type', $._type))),
@@ -535,18 +536,11 @@ module.exports = grammar({
     function_type: $ => prec.right(seq(
       optional($._same_line),
       '(',
-      commaSep(choice($._type, $.named_type_parameter)),
+      commaSep($._type),
       ')',
       '->',
       field('return_type', $._type),
     )),
-
-    named_type_parameter: $ => seq(
-      '~',
-      field('name', $.identifier),
-      ':',
-      field('type', $._type),
-    ),
 
     constraint_type: $ => prec.left(TYPE_PREC.constraint, seq($._type, 'and', $._type)),
 

@@ -22,7 +22,7 @@ CASES = {
             ("self", "variable.builtin"),
             ("x", "variable.member"),
         ]),
-        ("private helper = (~name: string, var n: int): int { n }", [
+        ("private helper = (name: string, var n: int): int { n }", [
             ("private", "keyword.modifier"),
             ("helper", "function"),
             ("name", "variable.parameter"),
@@ -114,7 +114,7 @@ CASES = {
             ("defer", "keyword"),
             ("move", "keyword.modifier"),
         ]),
-        ("    run(limit = 3)", [("limit", "variable.parameter")]),
+        ("    run(var limit)", [("var", "keyword"), ("run", "function.call")]),
         ("    let p = point{x = 1.0}", [("x", "variable.member")]),
         ("    let t = async fetch(url)", [
             ("async", "keyword.coroutine"),

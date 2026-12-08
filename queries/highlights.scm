@@ -134,12 +134,6 @@
 (parameter
   name: (identifier) @variable.parameter)
 
-(named_type_parameter
-  name: (identifier) @variable.parameter)
-
-(named_argument
-  name: (identifier) @variable.parameter)
-
 ; Types
 ; -----
 
@@ -258,7 +252,6 @@
   ">>"
   "?"
   "!"
-  "~"
 ] @operator
 
 [

@@ -26,6 +26,33 @@ private ratio: f64 = 0.5
     value: (float)))
 
 ==================
+File-scope variable
+==================
+
+var hits = 0
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (integer)))
+
+==================
+Private file-scope variable with a type annotation
+==================
+
+private var ratio: f64 = 0.5
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    type: (type_identifier)
+    value: (float)))
+
+==================
 Function declaration
 ==================
 
@@ -190,10 +217,10 @@ const main = () {
             right: (integer)))))))
 
 ==================
-Parameter qualifiers and named parameters
+Parameter qualifiers
 ==================
 
-const f = (const t: type, var a: t, move buf: [..]u8, ~sep: ?string) {}
+const f = (const t: type, var a: t, move buf: [..]u8, sep: ?string) {}
 
 ---
 
