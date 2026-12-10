@@ -233,3 +233,90 @@ const show = (found: std.json.value) {}
             (identifier)
             (type_identifier))))
       body: (block))))
+
+==================
+Shared references, tasks, views and ranges
+==================
+
+const f = (
+    a: &point,
+    b: async ?int,
+    c: [&]u8,
+    d: [..]int,
+    e: []&int,
+) {}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (reference_type
+            (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (task_type
+            (option_type
+              (type_identifier))))
+        (parameter
+          name: (identifier)
+          type: (array_type
+            element: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (array_type
+            element: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (array_type
+            element: (reference_type
+              (type_identifier)))))
+      body: (block))))
+
+==================
+A name read from the type a call gives
+==================
+
+const f = (found: lists.list(int).node) {}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (member_type
+            (generic_type
+              (scoped_type
+                (identifier)
+                (type_identifier))
+              (type_arguments
+                (type_identifier)))
+            name: (type_identifier))))
+      body: (block))))
+
+==================
+A prelude name written with $
+==================
+
+const size = $size_of($uint(8))
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (call_expression
+      function: (prelude_identifier)
+      arguments: (arguments
+        (call_expression
+          function: (prelude_identifier)
+          arguments: (arguments
+            (integer)))))))

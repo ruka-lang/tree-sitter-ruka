@@ -494,7 +494,10 @@ module.exports = grammar({
       $.scoped_type,
       $.generic_type,
       $.prelude_type,
+      $.member_type,
       $.option_type,
+      $.reference_type,
+      $.task_type,
       $.result_type,
       $.array_type,
       $.function_type,
@@ -514,12 +517,25 @@ module.exports = grammar({
       $.type_arguments,
     )),
 
-    // A prelude function that builds a type: `@uint(width)`.
+    // A type that the type a call gives declares: `lists.list(int).node`.
+    member_type: $ => prec(TYPE_PREC.generic, seq(
+      choice($.generic_type, $.prelude_type, $.member_type),
+      '.',
+      field('name', $._type_name),
+    )),
+
+    // A prelude function that builds a type: `$uint(width)`.
     prelude_type: $ => seq($.prelude_identifier, $.arguments),
 
     type_arguments: $ => seq('(', commaSep($._type), ')'),
 
     option_type: $ => prec(TYPE_PREC.prefix, seq('?', $._type)),
+
+    // A shared reference, `&point`.
+    reference_type: $ => prec(TYPE_PREC.prefix, seq('&', $._type)),
+
+    // A task, `async int`.
+    task_type: $ => prec(TYPE_PREC.prefix, seq('async', $._type)),
 
     result_type: $ => choice(
       prec(TYPE_PREC.prefix, seq('!', $._type)),
@@ -529,7 +545,9 @@ module.exports = grammar({
     array_type: $ => prec.right(TYPE_PREC.prefix, seq(
       optional($._same_line),
       '[',
-      optional(choice('..', field('size', $._expression))),
+      // `[]` grows, `[&]` is a view, `[..]` a range, and `[_]` in front of a
+      // literal takes its length from it.
+      optional(choice('..', '&', field('size', $._expression))),
       ']',
       optional(field('element', $._type)),
     )),
@@ -592,7 +610,8 @@ module.exports = grammar({
 
     identifier: _ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
-    prelude_identifier: _ => /@[a-zA-Z_][a-zA-Z0-9_]*/,
+    // `$`, or `@` as 0.2.0 still takes.
+    prelude_identifier: _ => /[$@][a-zA-Z_][a-zA-Z0-9_]*/,
 
     self: _ => 'self',
 
