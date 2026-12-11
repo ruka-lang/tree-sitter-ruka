@@ -29,10 +29,17 @@ const drawable = interface { area(self): () -> f64 }
 //               ^ keyword.type
 //                           ^ function.method
 //                                          ^ operator
-const maybe = (x: ?list(int), y: [..]u8) {}
+const maybe = (x: ?list(int), y: []u8) {}
 //                ^ operator
 //                 ^ type
-//                                   ^ type.builtin
+//                                 ^ type.builtin
+const failing = list(int)!string
+//                   ^ type.builtin
+//                       ^ operator
+//                        ^ type.builtin
+const shared = size(?&point)
+//                   ^ operator
+//                    ^ type
 test "adds" {
 // <- keyword
 //   ^ string

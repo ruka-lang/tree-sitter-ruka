@@ -78,8 +78,8 @@ Prelude functions and values
 ==================
 
 const main = () {
-    @println("hi")
-    let led = @board.leds[0]
+    $println("hi")
+    let led = $board.leds[0]
 }
 
 ---
@@ -109,7 +109,7 @@ A type prefix may be separated from its literal by spaces
 
 const main = () {
     let p = point {x = 1.0, y = 2.0}
-    let bytes = [..]u8 {1, 2}
+    let bytes = []u8 {1, 2}
 }
 
 ---
@@ -159,7 +159,7 @@ const g = (a, b) {
 const h = (xs) {
     let first = xs
 
-    [..]u8 {1, 2}
+    []u8 {1, 2}
 }
 
 ---
@@ -223,7 +223,7 @@ Comprehensions
 const f = () {
     let squares = {x * x for (x in 0..10)}
     let evens = {x for (x in numbers) if (x % 2 == 0)}
-    let zeros = [..]u8 {0 for (0..4)}
+    let zeros = []u8 {0 for (0..4)}
 }
 
 ---

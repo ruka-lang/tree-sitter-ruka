@@ -45,11 +45,17 @@ CASES = {
             ("area", "function.method"),
             ("->", "operator"),
         ]),
-        ("const maybe = (x: ?list(int), y: [..]u8) {}", [
+        ("const maybe = (x: ?list(int), y: []u8) {}", [
             ("?", "operator"),
             ("list", "type"),
             ("u8", "type.builtin"),
         ]),
+        ("const failing = list(int)!string", [
+            ("int", "type.builtin"),
+            ("!", "operator"),
+            ("string", "type.builtin"),
+        ]),
+        ("const shared = size(?&point)", [("&", "operator"), ("point", "type")]),
         ('test "adds" {', [("test", "keyword"), ('"adds"', "string")]),
         ("    std.check.equal(add(1, 2), 3) // done", [
             ("equal", "function.method.call"),
@@ -82,14 +88,14 @@ CASES = {
             ("or", "keyword.operator"),
             ("none", "constructor"),
         ]),
-        ("    let x = @cast(n) catch (e) return err(e)", [
-            ("@cast", "function.builtin"),
+        ("    let x = $cast(n) catch (e) return err(e)", [
+            ("$cast", "function.builtin"),
             ("catch", "keyword.exception"),
             ("return", "keyword.return"),
             ("err", "constructor"),
         ]),
-        ("    let led = @board.leds", [
-            ("@board", "variable.builtin"),
+        ("    let led = $board.leds", [
+            ("$board", "variable.builtin"),
             ("leds", "variable.member"),
         ]),
         ("    outer: for (i in 0..10) {", [
@@ -121,8 +127,8 @@ CASES = {
             ("fetch", "function.call"),
         ]),
         ("    let page = t.await?", [("await", "keyword.coroutine")]),
-        ("    let pages = @all({async a(), async b()})", [
-            ("@all", "function.builtin"),
+        ("    let pages = $all({async a(), async b()})", [
+            ("$all", "function.builtin"),
             ("async", 2, "keyword.coroutine"),
         ]),
         ("}", []),

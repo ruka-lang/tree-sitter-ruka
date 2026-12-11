@@ -98,8 +98,8 @@ const main = () {
         x,
         y = 0.0,
     }
-    let bytes = [..]u8{1, 2}
-    let pair = []{1, 2}
+    let bytes = []u8{1, 2}
+    let pair = [_]{1, 2}
 }
 
 ---
@@ -140,7 +140,8 @@ const main = () {
         (local_declaration
           pattern: (identifier)
           value: (typed_literal
-            type: (array_type)
+            type: (array_type
+              size: (identifier))
             value: (data_literal
               (integer)
               (integer))))))))

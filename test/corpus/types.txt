@@ -125,8 +125,8 @@ Compound types
 ==================
 
 const f = (
-    a: [..]int,
-    b: []u8,
+    a: []int,
+    b: [&]u8,
     c: !u16,
     d: int!string,
     e: (int, string) -> string,
@@ -184,7 +184,7 @@ const f = (
 A prelude call as a type
 ==================
 
-const widen = (const width: uint, value: @uint(width)): @uint(width + 1) {
+const widen = (const width: uint, value: $uint(width)): $uint(width + 1) {
     value
 }
 
@@ -320,3 +320,149 @@ const size = $size_of($uint(8))
           function: (prelude_identifier)
           arguments: (arguments
             (integer)))))))
+
+================================================================================
+Types where a value goes
+================================================================================
+
+const a = ?u8
+const b = &point
+const c = !int
+const d = int!string
+const e = (int) -> bool
+const f = []int
+const g = [&]u8
+const h = list(int)!?error
+const i = async int
+const j = size(?u8) + size(int!string)
+
+const k = () {
+    let masked = parse()! & 3
+    let item = found()![0]
+    let more = found()!
+    masked
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (option_type
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (reference_type
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (result_type
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (result_type
+      (identifier)
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (function_type
+      (type_identifier)
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (array_type
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (array_type
+      (type_identifier)))
+  (declaration
+    (identifier)
+    (result_type
+      (call_expression
+        (identifier)
+        (arguments
+          (identifier)))
+      (option_type
+        (type_identifier))))
+  (declaration
+    (identifier)
+    (async_expression
+      (identifier)))
+  (declaration
+    (identifier)
+    (binary_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (option_type
+            (type_identifier))))
+      (call_expression
+        (identifier)
+        (arguments
+          (result_type
+            (identifier)
+            (type_identifier))))))
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (local_declaration
+          (identifier)
+          (binary_expression
+            (unwrap_expression
+              (call_expression
+                (identifier)
+                (arguments)))
+            (integer)))
+        (local_declaration
+          (identifier)
+          (index_expression
+            (unwrap_expression
+              (call_expression
+                (identifier)
+                (arguments)))
+            (integer)))
+        (local_declaration
+          (identifier)
+          (unwrap_expression
+            (call_expression
+              (identifier)
+              (arguments))))
+        (identifier)))))
+
+================================================================================
+A type in parentheses
+================================================================================
+
+const run = (): ?(void!string) {}
+
+const pick = (call: ((int) -> int)!string) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (option_type
+        (parenthesized_type
+          (result_type
+            (type_identifier)
+            (type_identifier))))
+      (block)))
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters
+        (parameter
+          (identifier)
+          (result_type
+            (parenthesized_type
+              (function_type
+                (type_identifier)
+                (type_identifier)))
+            (type_identifier))))
+      (block))))

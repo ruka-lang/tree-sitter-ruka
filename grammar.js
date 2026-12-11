@@ -18,6 +18,9 @@
  * - A typed literal's `{` must be on the same line as its type prefix
  *   (`point {…}`), which the external scanner checks, because this parser
  *   does not otherwise see the newline that separates statements.
+ * - A type is written where a value goes, and `a!(b)` or `a! & b` reads both as a
+ *   result type and as an unwrap, which only the checker can settle. The scanner
+ *   goes by how such code is written: see `_error_type`.
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -79,6 +82,10 @@ module.exports = grammar({
     // The value of `return` and `break`, and the label of `continue`, must
     // follow it, so the statement on the next line is not taken for one.
     $._same_line_value,
+    // Zero-width, after a `!`: the error type of a result type follows on the
+    // same line, as in `int!string` and `int![]u8`, not what goes on after an
+    // unwrap.
+    $._error_type,
     // Never produced; valid only during error recovery, when the scanner
     // should stay out of the way.
     $._error_sentinel,
@@ -89,8 +96,13 @@ module.exports = grammar({
   word: $ => $.identifier,
 
   conflicts: $ => [
-    [$.parameter, $._expression],
-    [$._error_binding, $._expression, $.parameter],
+    [$.parameter, $._expression, $._type_name],
+    [$._expression, $._type_name],
+    [$._error_binding, $._expression, $.parameter, $._type_name],
+    [$._type_name, $.scoped_type],
+    [$._expression, $._type],
+    [$._expression, $.scoped_type],
+    [$.parameter, $._type_name],
     [$.block, $.data_literal],
     [$._expression, $.field_initializer],
     [$._statement, $._data_item],
@@ -235,6 +247,11 @@ module.exports = grammar({
       $.record_type,
       $.variant_type,
       $.interface_type,
+      $.option_type,
+      $.reference_type,
+      $.array_type,
+      $.function_type,
+      alias($._result_value, $.result_type),
       $.parenthesized_expression,
       $.unary_expression,
       $.async_expression,
@@ -333,19 +350,28 @@ module.exports = grammar({
       field('value', $._expression),
       $._same_line,
       '[',
-      field('index', $._expression),
+      field('index', choice($._expression, alias($._whole_range, $.range_expression))),
       ']',
     )),
+
+    // All of an array, as in `items[..]`.
+    _whole_range: _ => '..',
 
     try_expression: $ => prec(PREC.postfix, seq($._expression, '?')),
 
     unwrap_expression: $ => prec(PREC.postfix, seq($._expression, '!')),
 
+    // A result type where a value goes: `!int`, `int!string`.
+    _result_value: $ => prec(PREC.postfix, choice(
+      seq('!', $._type),
+      seq($._expression, '!', $._error_type, $._type),
+    )),
+
     // The literal's `{` must be on the same line as its type prefix. Newlines
     // are whitespace to this parser, so without that a literal starting a
     // statement would attach to the expression on the line above.
     typed_literal: $ => prec(PREC.postfix, seq(
-      field('type', choice($._expression, $.array_type)),
+      field('type', $._expression),
       field('value', alias($._attached_data_literal, $.data_literal)),
     )),
 
@@ -505,6 +531,7 @@ module.exports = grammar({
       $.variant_type,
       $.interface_type,
       $.constraint_type,
+      $.parenthesized_type,
     ),
 
     _type_name: $ => alias($.identifier, $.type_identifier),
@@ -561,6 +588,9 @@ module.exports = grammar({
       field('return_type', $._type),
     )),
 
+    // Grouping, as in `?(void!string)`.
+    parenthesized_type: $ => seq(optional($._same_line), '(', $._type, ')'),
+
     constraint_type: $ => prec.left(TYPE_PREC.constraint, seq($._type, 'and', $._type)),
 
     record_type: $ => seq('record', '{', commaSep($.record_field), '}'),
@@ -610,8 +640,7 @@ module.exports = grammar({
 
     identifier: _ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
-    // `$`, or `@` as 0.2.0 still takes.
-    prelude_identifier: _ => /[$@][a-zA-Z_][a-zA-Z0-9_]*/,
+    prelude_identifier: _ => /\$[a-zA-Z_][a-zA-Z0-9_]*/,
 
     self: _ => 'self',
 

@@ -154,7 +154,7 @@ override format (self: meters) = (): string { "m" }
 Destructuring import
 ==================
 
-const {sqrt, pow as power} = @import("math.ruka")
+const {sqrt, pow as power} = $import("math.ruka")
 
 ---
 
@@ -220,7 +220,7 @@ const main = () {
 Parameter qualifiers
 ==================
 
-const f = (const t: type, var a: t, move buf: [..]u8, sep: ?string) {}
+const f = (const t: type, var a: t, move buf: []u8, sep: ?string) {}
 
 ---
 
@@ -279,7 +279,7 @@ Methods declared inside a type builder
 ==================
 
 const list = (const t: type): type {
-    const list = record { items: [..]t }
+    const list = record { items: []t }
     const push (var self) = (item: t) {}
     list
 }

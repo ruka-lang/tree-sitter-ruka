@@ -16,6 +16,8 @@
 // - A zero-width marker after `return`, `break`, or `continue` when what
 //   follows on the same line can begin a value, so that the statement on the
 //   next line is not taken for the value.
+// - A zero-width marker after a `!` when an error type follows on the same line
+//   (`int!string`), and not what goes on after an unwrap.
 // - A `-` that is first on its line and attached to what follows (`-total`).
 //   It is a negation that starts a statement. With a space after it, a `-`
 //   that starts a line is a subtraction from the line above.
@@ -33,6 +35,7 @@ enum TokenType {
     LINE_START_MINUS,
     SAME_LINE,
     SAME_LINE_VALUE,
+    ERROR_TYPE,
     ERROR_SENTINEL,
 };
 
@@ -158,6 +161,71 @@ static bool scan_same_line_value(TSLexer *lexer) {
     return iswalnum(lexer->lookahead) || lexer->lookahead == '_';
 }
 
+static bool starts_name(int32_t found) { return iswalpha(found) || found == '_' || found == '$'; }
+
+static bool is_same_word(const char *left, const char *right) {
+    while (*left != 0 && *left == *right) {
+        left++;
+        right++;
+    }
+
+    return *left == *right;
+}
+
+// Whether the word that comes next goes on after an unwrap, as in `x! or y`, and
+// so is not the name of a type.
+static bool scan_continuing_word(TSLexer *lexer) {
+    static const char *const words[] = {"and", "as", "catch", "else", "for", "if", "in", "or"};
+
+    char word[8] = {0};
+    unsigned length = 0;
+
+    while (iswalnum(lexer->lookahead) || lexer->lookahead == '_') {
+        if (length == sizeof(word) - 1) return false;
+
+        word[length++] = (char)lexer->lookahead;
+        advance(lexer);
+    }
+
+    for (unsigned index = 0; index < sizeof(words) / sizeof(words[0]); index++) {
+        if (is_same_word(word, words[index])) return true;
+    }
+
+    return false;
+}
+
+// After a `!`, at something on the same line that only an error type starts with, or
+// that an error type and the rest of a value both could. Nothing is consumed. The ones
+// that could be either are told apart by how they are written: a mark touches its
+// type, as in `int!&point`, and brackets have their item type after them.
+static bool scan_error_type(TSLexer *lexer, const bool *valid_symbols) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = ERROR_TYPE;
+
+    if (starts_name(lexer->lookahead)) return !scan_continuing_word(lexer);
+
+    if (lexer->lookahead != '[') {
+        advance(lexer);
+
+        return starts_name(lexer->lookahead) || lexer->lookahead == '[';
+    }
+
+    unsigned depth = 0;
+
+    do {
+        if (lexer->lookahead == '[') depth++;
+        if (lexer->lookahead == ']') depth--;
+
+        advance(lexer);
+    } while (depth > 0 && lexer->lookahead != '\n' && !lexer->eof(lexer));
+
+    if (starts_name(lexer->lookahead) || lexer->lookahead == '&') return true;
+
+    lexer->result_symbol = SAME_LINE;
+
+    return valid_symbols[SAME_LINE];
+}
+
 bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     (void)payload;
 
@@ -176,6 +244,16 @@ bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const
 
         // Whatever comes next is then an ordinary token for the parser's own lexer.
         return false;
+    }
+
+    if (valid_symbols[ERROR_TYPE]) {
+        while (lexer->lookahead == ' ' || lexer->lookahead == '\t') skip(lexer);
+
+        int32_t next = lexer->lookahead;
+
+        if (starts_name(next) || next == '?' || next == '&' || next == '[') {
+            return scan_error_type(lexer, valid_symbols);
+        }
     }
 
     if (valid_symbols[SAME_LINE_BRACE] || valid_symbols[SAME_LINE]) {

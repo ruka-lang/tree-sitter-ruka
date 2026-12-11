@@ -33,8 +33,8 @@ Awaiting several tasks
 ==================
 
 const main = () {
-    let pages = @all({async fetch(a), async fetch(b)})
-    if (some(result) = @timeout(request, 5000)) show(result)
+    let pages = $all({async fetch(a), async fetch(b)})
+    if (some(result) = $timeout(request, 5000)) show(result)
 }
 
 ---

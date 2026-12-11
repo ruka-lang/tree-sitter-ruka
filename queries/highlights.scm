@@ -41,7 +41,7 @@
 
 (self) @variable.builtin
 
-; Prelude names (`@name`) are values unless they are called.
+; Prelude names (`$name`) are values unless they are called.
 (prelude_identifier) @variable.builtin
 
 (call_expression

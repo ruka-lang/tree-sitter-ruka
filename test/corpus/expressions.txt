@@ -110,7 +110,7 @@ Catch and option fallback
 const main = () {
     let port = find("port") or 8080
     let n = parse(text) catch (e) {
-        @println("bad: {e}")
+        $println("bad: {e}")
         0
     }
     let line = next() or return
@@ -303,3 +303,18 @@ const main = () {
             (call_expression
               function: (identifier)
               arguments: (arguments))))))))
+
+================================================================================
+All of an array
+================================================================================
+
+const a = items[..]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (index_expression
+      (identifier)
+      (range_expression))))

@@ -16,12 +16,12 @@ const main = () {
 //              ^ constructor
 //                      ^ keyword.operator
 //                         ^ constructor
-    let x = @cast(n) catch (e) return err(e)
+    let x = $cast(n) catch (e) return err(e)
 //          ^ function.builtin
 //                   ^ keyword.exception
 //                             ^ keyword.return
 //                                    ^ constructor
-    let led = @board.leds
+    let led = $board.leds
 //            ^ variable.builtin
 //                   ^ variable.member
     outer: for (i in 0..10) {
@@ -52,7 +52,7 @@ const main = () {
 //                ^ function.call
     let page = t.await?
 //               ^ keyword.coroutine
-    let pages = @all({async a(), async b()})
+    let pages = $all({async a(), async b()})
 //              ^ function.builtin
 //                               ^ keyword.coroutine
 }
