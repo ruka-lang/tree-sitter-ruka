@@ -96,6 +96,7 @@ module.exports = grammar({
   word: $ => $.identifier,
 
   conflicts: $ => [
+    [$.parameter, $.function_type],
     [$.parameter, $._expression, $._type_name],
     [$._expression, $._type_name],
     [$._error_binding, $._expression, $.parameter, $._type_name],
@@ -306,14 +307,17 @@ module.exports = grammar({
       ));
     },
 
-    // Either end may be left open, as in patterns (`..0`, `100..`).
+    // Either end may be left open, as in patterns (`..0`, `100..`). A range with
+    // its end left open is right-associative, so that an end that follows is
+    // taken as its end: statements need nothing between them, so `1..5` could
+    // otherwise be the open range `1..` and then `5`.
     range_expression: $ => {
       const operator = choice('..', '..=');
 
       return choice(
         prec.left(PREC.range, seq($._expression, operator, $._expression)),
         prec.left(PREC.range, seq(operator, $._expression)),
-        prec.left(PREC.range, seq($._expression, operator)),
+        prec.right(PREC.range, seq($._expression, operator)),
       );
     },
 
@@ -582,7 +586,7 @@ module.exports = grammar({
     function_type: $ => prec.right(seq(
       optional($._same_line),
       '(',
-      commaSep($._type),
+      commaSep(seq(optional('var'), $._type)),
       ')',
       '->',
       field('return_type', $._type),

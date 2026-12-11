@@ -318,3 +318,31 @@ const a = items[..]
     (index_expression
       (identifier)
       (range_expression))))
+
+================================================================================
+A range kept in a name, with both of its ends
+================================================================================
+
+const f = () {
+    let low = 1..5
+    const high = 2..=4
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (local_declaration
+          (identifier)
+          (range_expression
+            (integer)
+            (integer)))
+        (local_declaration
+          (identifier)
+          (range_expression
+            (integer)
+            (integer)))))))

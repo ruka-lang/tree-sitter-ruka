@@ -466,3 +466,57 @@ const pick = (call: ((int) -> int)!string) {}
                 (type_identifier)))
             (type_identifier))))
       (block))))
+
+================================================================================
+Function type with a var parameter
+================================================================================
+
+const change: (var int, u8) -> void = bump
+
+const changer = (var []t) -> int
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (function_type
+      (type_identifier)
+      (type_identifier)
+      (type_identifier))
+    (identifier))
+  (declaration
+    (identifier)
+    (function_type
+      (array_type
+        (type_identifier))
+      (type_identifier))))
+
+================================================================================
+A range's type, kept in a name and written where a value goes
+================================================================================
+
+const f = () {
+    let steps: [..]int = 1..=5
+    let kind = [..]u8
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters)
+      (block
+        (local_declaration
+          (identifier)
+          (array_type
+            (type_identifier))
+          (range_expression
+            (integer)
+            (integer)))
+        (local_declaration
+          (identifier)
+          (array_type
+            (type_identifier)))))))
