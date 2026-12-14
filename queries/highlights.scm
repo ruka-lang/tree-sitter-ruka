@@ -54,13 +54,13 @@
   (#any-of? @constructor "some" "none" "ok" "err"))
 
 ((identifier) @type.builtin
-  (#match? @type.builtin "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|void|never|type)$"))
+  (#match? @type.builtin "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|strand|void|never|type)$"))
 
 ((type_identifier) @type.builtin
-  (#match? @type.builtin "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|void|never|type)$"))
+  (#match? @type.builtin "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|strand|void|never|type)$"))
 
 ((type_identifier) @type
-  (#not-match? @type "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|void|never|type)$"))
+  (#not-match? @type "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|strand|void|never|type)$"))
 
 (scoped_type
   (identifier) @module)

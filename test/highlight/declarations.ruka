@@ -49,3 +49,6 @@ test "adds" {
 //                      ^ number
 //                                ^ comment
 }
+const part = (text: strand): strand {}
+//                  ^ type.builtin
+//                           ^ type.builtin

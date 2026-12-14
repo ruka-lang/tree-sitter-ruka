@@ -493,6 +493,40 @@ const changer = (var []t) -> int
       (type_identifier))))
 
 ================================================================================
+Function type with a move parameter, and one that may be called once
+================================================================================
+
+const apply: (move []u8) -> int = consume
+
+const run = (move action: move () -> int): int {
+    action()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (function_type
+      (array_type
+        (type_identifier))
+      (type_identifier))
+    (identifier))
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters
+        (parameter
+          (identifier)
+          (function_type
+            (type_identifier))))
+      (type_identifier)
+      (block
+        (call_expression
+          (identifier)
+          (arguments))))))
+
+================================================================================
 A range's type, kept in a name and written where a value goes
 ================================================================================
 

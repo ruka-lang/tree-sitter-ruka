@@ -96,7 +96,8 @@ module.exports = grammar({
   word: $ => $.identifier,
 
   conflicts: $ => [
-    [$.parameter, $.function_type],
+    [$.parameter, $._function_signature],
+    [$.function_type],
     [$.parameter, $._expression, $._type_name],
     [$._expression, $._type_name],
     [$._error_binding, $._expression, $.parameter, $._type_name],
@@ -583,10 +584,18 @@ module.exports = grammar({
       optional(field('element', $._type)),
     )),
 
-    function_type: $ => prec.right(seq(
+    // `move` before it: a function that may be called once. Where `move` could
+    // also take a parameter of a function type by move, as in `(move () -> int)`,
+    // it does, as the compiler reads it.
+    function_type: $ => choice(
+      $._function_signature,
+      prec.dynamic(-1, seq('move', $._function_signature)),
+    ),
+
+    _function_signature: $ => prec.right(seq(
       optional($._same_line),
       '(',
-      commaSep(seq(optional('var'), $._type)),
+      commaSep(seq(optional(choice('var', 'move')), $._type)),
       ')',
       '->',
       field('return_type', $._type),

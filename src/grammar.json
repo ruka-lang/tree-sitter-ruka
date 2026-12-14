@@ -3285,6 +3285,32 @@
       }
     },
     "function_type": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_function_signature"
+        },
+        {
+          "type": "PREC_DYNAMIC",
+          "value": -1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "move"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_function_signature"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_function_signature": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -3319,8 +3345,17 @@
                         "type": "CHOICE",
                         "members": [
                           {
-                            "type": "STRING",
-                            "value": "var"
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "var"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "move"
+                              }
+                            ]
                           },
                           {
                             "type": "BLANK"
@@ -3349,8 +3384,17 @@
                               "type": "CHOICE",
                               "members": [
                                 {
-                                  "type": "STRING",
-                                  "value": "var"
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "STRING",
+                                      "value": "var"
+                                    },
+                                    {
+                                      "type": "STRING",
+                                      "value": "move"
+                                    }
+                                  ]
                                 },
                                 {
                                   "type": "BLANK"
@@ -4134,6 +4178,9 @@
   "conflicts": [
     [
       "parameter",
+      "_function_signature"
+    ],
+    [
       "function_type"
     ],
     [
