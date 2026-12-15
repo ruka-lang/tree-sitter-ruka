@@ -112,7 +112,9 @@ module.exports = grammar({
     [$._declaration_pattern, $.label],
     [$.function_expression],
     [$.call_expression],
-    [$.interface_method, $._type_name],
+    [$.method_type, $.parenthesized_type],
+    [$.receiver, $._type],
+    [$.parameter, $._function_signature, $.method_type],
   ],
 
   rules: {
@@ -147,11 +149,12 @@ module.exports = grammar({
     receiver: $ => seq(
       '(',
       choice(
-        seq(
+        // `self` is a type too, but here it is the receiver of a method.
+        prec.dynamic(1, seq(
           optional(choice('var', 'move')),
           $.self,
           optional(seq(':', field('type', $._type))),
-        ),
+        )),
         field('type', $._type),
       ),
       ')',
@@ -253,6 +256,7 @@ module.exports = grammar({
       $.reference_type,
       $.array_type,
       $.function_type,
+      $.method_type,
       alias($._result_value, $.result_type),
       $.parenthesized_expression,
       $.unary_expression,
@@ -532,11 +536,14 @@ module.exports = grammar({
       $.result_type,
       $.array_type,
       $.function_type,
+      $.method_type,
       $.record_type,
       $.variant_type,
       $.interface_type,
       $.constraint_type,
       $.parenthesized_type,
+      // The type that satisfies an interface, in one.
+      $.self,
     ),
 
     _type_name: $ => alias($.identifier, $.type_identifier),
@@ -601,6 +608,17 @@ module.exports = grammar({
       field('return_type', $._type),
     )),
 
+    // A method's type: its receiver's type, then its parameters and result, as in
+    // `(var circle) (f64) -> void`.
+    method_type: $ => prec.dynamic(1, seq(
+      optional($._same_line),
+      '(',
+      optional(choice('var', 'move')),
+      field('receiver', $._type),
+      ')',
+      $._function_signature,
+    )),
+
     // Grouping, as in `?(void!string)`.
     parenthesized_type: $ => seq(optional($._same_line), '(', $._type, ')'),
 
@@ -633,18 +651,15 @@ module.exports = grammar({
     interface_type: $ => seq(
       'interface',
       '{',
-      commaSep(choice($.interface_method, $._type)),
+      commaSep(choice($.interface_member, $._type)),
       '}',
     ),
 
-    interface_method: $ => seq(
+    // A method by its method type, or an associated function by its function type.
+    interface_member: $ => seq(
       field('name', $.identifier),
-      '(',
-      optional(choice('var', 'move')),
-      $.self,
-      ')',
       ':',
-      field('type', $.function_type),
+      field('type', $._type),
     ),
 
     // ---------------------------------------------------------------------

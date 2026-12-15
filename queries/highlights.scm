@@ -143,8 +143,13 @@
 (variant_tag
   name: (identifier) @constructor)
 
-(interface_method
-  name: (identifier) @function.method)
+(interface_member
+  name: (identifier) @function.method
+  type: (method_type))
+
+(interface_member
+  name: (identifier) @function
+  type: (function_type))
 
 (field_initializer
   name: (identifier) @variable.member)

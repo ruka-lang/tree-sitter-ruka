@@ -96,6 +96,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -199,6 +203,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -224,6 +232,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -330,6 +342,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -501,6 +517,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -660,6 +680,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -831,6 +855,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -998,6 +1026,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -1162,6 +1194,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -1429,6 +1465,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -1610,6 +1650,10 @@
         },
         {
           "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_type",
           "named": true
         },
         {
@@ -1796,6 +1840,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -1970,6 +2018,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -2155,6 +2207,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -2327,6 +2383,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -2495,6 +2555,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -2657,6 +2721,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -2816,6 +2884,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -2981,6 +3053,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -3085,6 +3161,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -3110,6 +3190,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -3248,6 +3332,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -3381,6 +3469,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -3406,6 +3498,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -3512,6 +3608,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -3687,6 +3787,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -3855,6 +3959,10 @@
         },
         {
           "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_type",
           "named": true
         },
         {
@@ -4040,6 +4148,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -4214,6 +4326,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -4395,6 +4511,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -4567,6 +4687,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -4726,6 +4850,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -4901,6 +5029,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -5025,6 +5157,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -5050,6 +5186,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -5101,6 +5241,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -5126,6 +5270,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -5172,6 +5320,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -5197,6 +5349,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -5341,6 +5497,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -5514,6 +5674,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -5682,6 +5846,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -5844,6 +6012,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -5916,7 +6088,7 @@
     }
   },
   {
-    "type": "interface_method",
+    "type": "interface_member",
     "named": true,
     "fields": {
       "name": {
@@ -5934,21 +6106,79 @@
         "required": true,
         "types": [
           {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "constraint_type",
+            "named": true
+          },
+          {
             "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "interface_type",
+            "named": true
+          },
+          {
+            "type": "member_type",
+            "named": true
+          },
+          {
+            "type": "method_type",
+            "named": true
+          },
+          {
+            "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "reference_type",
+            "named": true
+          },
+          {
+            "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "task_type",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          },
+          {
+            "type": "variant_type",
             "named": true
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "self",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -5976,7 +6206,7 @@
           "named": true
         },
         {
-          "type": "interface_method",
+          "type": "interface_member",
           "named": true
         },
         {
@@ -5985,6 +6215,10 @@
         },
         {
           "type": "member_type",
+          "named": true
+        },
+        {
+          "type": "method_type",
           "named": true
         },
         {
@@ -6013,6 +6247,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -6124,6 +6362,10 @@
         },
         {
           "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_type",
           "named": true
         },
         {
@@ -6269,6 +6511,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -6294,6 +6540,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -6400,6 +6650,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -6575,6 +6829,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -6737,6 +6995,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -6896,6 +7158,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -7067,6 +7333,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -7183,6 +7453,246 @@
     }
   },
   {
+    "type": "method_type",
+    "named": true,
+    "fields": {
+      "receiver": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "constraint_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "interface_type",
+            "named": true
+          },
+          {
+            "type": "member_type",
+            "named": true
+          },
+          {
+            "type": "method_type",
+            "named": true
+          },
+          {
+            "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "reference_type",
+            "named": true
+          },
+          {
+            "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "task_type",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          },
+          {
+            "type": "variant_type",
+            "named": true
+          }
+        ]
+      },
+      "return_type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_type",
+            "named": true
+          },
+          {
+            "type": "constraint_type",
+            "named": true
+          },
+          {
+            "type": "function_type",
+            "named": true
+          },
+          {
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "interface_type",
+            "named": true
+          },
+          {
+            "type": "member_type",
+            "named": true
+          },
+          {
+            "type": "method_type",
+            "named": true
+          },
+          {
+            "type": "option_type",
+            "named": true
+          },
+          {
+            "type": "parenthesized_type",
+            "named": true
+          },
+          {
+            "type": "prelude_type",
+            "named": true
+          },
+          {
+            "type": "record_type",
+            "named": true
+          },
+          {
+            "type": "reference_type",
+            "named": true
+          },
+          {
+            "type": "result_type",
+            "named": true
+          },
+          {
+            "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "task_type",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          },
+          {
+            "type": "variant_type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "constraint_type",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "generic_type",
+          "named": true
+        },
+        {
+          "type": "interface_type",
+          "named": true
+        },
+        {
+          "type": "member_type",
+          "named": true
+        },
+        {
+          "type": "method_type",
+          "named": true
+        },
+        {
+          "type": "option_type",
+          "named": true
+        },
+        {
+          "type": "parenthesized_type",
+          "named": true
+        },
+        {
+          "type": "prelude_type",
+          "named": true
+        },
+        {
+          "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "reference_type",
+          "named": true
+        },
+        {
+          "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "task_type",
+          "named": true
+        },
+        {
+          "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "variant_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "multiline_line",
     "named": true,
     "fields": {},
@@ -7253,6 +7763,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -7278,6 +7792,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -7338,6 +7856,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -7363,6 +7885,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -7493,6 +8019,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -7596,6 +8126,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -7621,6 +8155,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -7732,6 +8270,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -7894,6 +8436,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -8084,6 +8630,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -8187,6 +8737,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -8212,6 +8766,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -8337,6 +8895,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -8445,6 +9007,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -8470,6 +9036,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -8536,6 +9106,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -8561,6 +9135,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -8684,6 +9262,10 @@
         },
         {
           "type": "member_type",
+          "named": true
+        },
+        {
+          "type": "method_type",
           "named": true
         },
         {
@@ -8874,6 +9456,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -9039,6 +9625,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -9064,6 +9654,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -9204,6 +9798,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -9307,6 +9905,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "option_type",
           "named": true
         },
@@ -9332,6 +9934,10 @@
         },
         {
           "type": "scoped_type",
+          "named": true
+        },
+        {
+          "type": "self",
           "named": true
         },
         {
@@ -9443,6 +10049,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -9624,6 +10234,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -9791,6 +10405,10 @@
           "named": true
         },
         {
+          "type": "method_type",
+          "named": true
+        },
+        {
           "type": "multiline_string",
           "named": true
         },
@@ -9904,6 +10522,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -9929,6 +10551,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -10038,6 +10664,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "multiline_string",
             "named": true
           },
@@ -10142,6 +10772,10 @@
             "named": true
           },
           {
+            "type": "method_type",
+            "named": true
+          },
+          {
             "type": "option_type",
             "named": true
           },
@@ -10167,6 +10801,10 @@
           },
           {
             "type": "scoped_type",
+            "named": true
+          },
+          {
+            "type": "self",
             "named": true
           },
           {
@@ -10293,6 +10931,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {
@@ -10455,6 +11097,10 @@
           },
           {
             "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "method_type",
             "named": true
           },
           {

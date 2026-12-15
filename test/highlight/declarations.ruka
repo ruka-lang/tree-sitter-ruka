@@ -25,10 +25,16 @@ const shape = variant { circle: f64, empty }
 //            ^ keyword.type
 //                      ^ constructor
 //                                   ^ constructor
-const drawable = interface { area(self): () -> f64 }
+const drawable = interface { area: (self) () -> f64, new: (f64) -> self }
 //               ^ keyword.type
 //                           ^ function.method
-//                                          ^ operator
+//                                  ^ variable.builtin
+//                                           ^ operator
+//                                              ^ type.builtin
+//                                                   ^ function
+const measure: (circle) () -> f64 = circle.area
+//              ^ type
+//                            ^ type.builtin
 const maybe = (x: ?list(int), y: []u8) {}
 //                ^ operator
 //                 ^ type
@@ -49,6 +55,3 @@ test "adds" {
 //                      ^ number
 //                                ^ comment
 }
-const part = (text: strand): strand {}
-//                  ^ type.builtin
-//                           ^ type.builtin

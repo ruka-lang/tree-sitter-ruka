@@ -40,10 +40,17 @@ CASES = {
             ("circle", "constructor"),
             ("empty", "constructor"),
         ]),
-        ("const drawable = interface { area(self): () -> f64 }", [
+        ("const drawable = interface { area: (self) () -> f64, new: (f64) -> self }", [
             ("interface", "keyword.type"),
             ("area", "function.method"),
+            ("self", "variable.builtin"),
             ("->", "operator"),
+            ("f64", "type.builtin"),
+            ("new", "function"),
+        ]),
+        ("const measure: (circle) () -> f64 = circle.area", [
+            ("circle", "type"),
+            ("f64", "type.builtin"),
         ]),
         ("const maybe = (x: ?list(int), y: []u8) {}", [
             ("?", "operator"),

@@ -97,8 +97,10 @@ Interface type
 
 const drawable = interface {
     shape,
-    area(self): () -> f64,
-    next(var self): () -> ?item,
+    area: (self) () -> f64,
+    next: (var self) () -> ?item,
+    new: (f64) -> self,
+    eq: (self) (self) -> bool,
 }
 
 ---
@@ -108,17 +110,83 @@ const drawable = interface {
     name: (identifier)
     value: (interface_type
       (type_identifier)
-      (interface_method
+      (interface_member
         name: (identifier)
-        (self)
-        type: (function_type
+        type: (method_type
+          receiver: (self)
           return_type: (type_identifier)))
-      (interface_method
+      (interface_member
         name: (identifier)
-        (self)
-        type: (function_type
+        type: (method_type
+          receiver: (self)
           return_type: (option_type
-            (type_identifier)))))))
+            (type_identifier))))
+      (interface_member
+        name: (identifier)
+        type: (function_type
+          (type_identifier)
+          return_type: (self)))
+      (interface_member
+        name: (identifier)
+        type: (method_type
+          receiver: (self)
+          (self)
+          return_type: (type_identifier))))))
+
+==================
+Method types
+==================
+
+const f = (grow: (var circle) (f64) -> void, close: (move std.files.file) () -> void) {
+    let measure: (circle) () -> f64 = circle.area
+    let is_same = t == (circle) () -> f64
+    let called = (first)(second)
+}
+
+---
+
+(source_file
+  (declaration
+    name: (identifier)
+    value: (function_expression
+      parameters: (parameters
+        (parameter
+          name: (identifier)
+          type: (method_type
+            receiver: (type_identifier)
+            (type_identifier)
+            return_type: (type_identifier)))
+        (parameter
+          name: (identifier)
+          type: (method_type
+            receiver: (scoped_type
+              (identifier)
+              (identifier)
+              (type_identifier))
+            return_type: (type_identifier))))
+      body: (block
+        (local_declaration
+          pattern: (identifier)
+          type: (method_type
+            receiver: (type_identifier)
+            return_type: (type_identifier))
+          value: (field_expression
+            value: (identifier)
+            field: (identifier)))
+        (local_declaration
+          pattern: (identifier)
+          value: (binary_expression
+            left: (identifier)
+            right: (method_type
+              receiver: (type_identifier)
+              return_type: (type_identifier))))
+        (local_declaration
+          pattern: (identifier)
+          value: (call_expression
+            function: (parenthesized_expression
+              (identifier))
+            arguments: (arguments
+              (identifier))))))))
 
 ==================
 Compound types
