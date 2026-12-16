@@ -8,6 +8,10 @@
       "required": false,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -17,6 +21,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -41,6 +49,189 @@
         },
         {
           "type": "character",
+          "named": true
+        },
+        {
+          "type": "continue_expression",
+          "named": true
+        },
+        {
+          "type": "data_literal",
+          "named": true
+        },
+        {
+          "type": "field_expression",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "for_expression",
+          "named": true
+        },
+        {
+          "type": "function_expression",
+          "named": true
+        },
+        {
+          "type": "function_type",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_expression",
+          "named": true
+        },
+        {
+          "type": "index_expression",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "interface_type",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "method_type",
+          "named": true
+        },
+        {
+          "type": "multiline_string",
+          "named": true
+        },
+        {
+          "type": "option_type",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "prelude_identifier",
+          "named": true
+        },
+        {
+          "type": "range_expression",
+          "named": true
+        },
+        {
+          "type": "record_type",
+          "named": true
+        },
+        {
+          "type": "reference_type",
+          "named": true
+        },
+        {
+          "type": "result_type",
+          "named": true
+        },
+        {
+          "type": "return_expression",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "try_expression",
+          "named": true
+        },
+        {
+          "type": "typed_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unwrap_expression",
+          "named": true
+        },
+        {
+          "type": "variant_type",
+          "named": true
+        },
+        {
+          "type": "while_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "array_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "async_expression",
+          "named": true
+        },
+        {
+          "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "break_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "catch_expression",
+          "named": true
+        },
+        {
+          "type": "character",
+          "named": true
+        },
+        {
+          "type": "comprehension",
           "named": true
         },
         {
@@ -257,6 +448,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -266,6 +461,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -429,6 +628,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -438,6 +641,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -595,6 +802,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -604,6 +815,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -767,6 +982,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -776,6 +995,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -938,6 +1161,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -947,6 +1174,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -1101,6 +1332,22 @@
     }
   },
   {
+    "type": "bare_tag",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "binary_expression",
     "named": true,
     "fields": {
@@ -1108,6 +1355,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "array_literal",
+            "named": true
+          },
           {
             "type": "array_type",
             "named": true
@@ -1118,6 +1369,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -1377,6 +1632,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -1386,6 +1645,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -1549,6 +1812,10 @@
       "required": false,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -1562,6 +1829,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -1752,6 +2023,10 @@
       "required": false,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -1761,6 +2036,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -1933,6 +2212,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -1942,6 +2225,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -2115,6 +2402,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -2124,6 +2415,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -2295,6 +2590,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -2304,6 +2603,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -2467,6 +2770,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -2476,6 +2783,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -2633,6 +2944,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -2642,6 +2957,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -2799,6 +3118,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -2808,6 +3131,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -2965,6 +3292,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -2974,6 +3305,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -3236,6 +3571,10 @@
       "required": false,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -3245,6 +3584,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -3269,10 +3612,6 @@
         },
         {
           "type": "character",
-          "named": true
-        },
-        {
-          "type": "comprehension",
           "named": true
         },
         {
@@ -3425,6 +3764,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "data_literal",
             "named": true
           }
@@ -3523,6 +3866,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -3532,6 +3879,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -3695,6 +4046,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -3704,6 +4059,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -3870,6 +4229,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -3879,6 +4242,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -4056,6 +4423,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -4065,6 +4436,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -4241,6 +4616,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -4250,6 +4629,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -4423,6 +4806,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -4432,6 +4819,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -4595,6 +4986,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -4604,6 +4999,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -4765,6 +5164,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -4774,6 +5177,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -4941,6 +5348,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -4950,6 +5361,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -5412,6 +5827,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -5421,6 +5840,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -5582,6 +6005,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -5591,6 +6018,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -5758,6 +6189,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -5767,6 +6202,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -5924,6 +6363,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -5933,6 +6376,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -6277,6 +6724,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -6286,6 +6737,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -6463,6 +6918,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "data_literal",
             "named": true
           },
@@ -6565,6 +7024,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -6574,6 +7037,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -6737,6 +7204,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -6746,6 +7217,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -6907,6 +7382,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -6916,6 +7395,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -7073,6 +7556,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -7082,6 +7569,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -7245,6 +7736,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -7254,6 +7749,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -7931,6 +8430,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -7940,6 +8443,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -8185,6 +8692,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -8194,6 +8705,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -8351,6 +8866,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -8360,6 +8879,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -8542,6 +9065,10 @@
       "required": false,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -8551,6 +9078,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -8807,6 +9338,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -8816,6 +9351,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -9165,6 +9704,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -9174,6 +9717,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -9368,6 +9915,10 @@
       "required": false,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -9377,6 +9928,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -9710,6 +10265,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -9719,6 +10278,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -9964,6 +10527,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -9973,6 +10540,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -10130,6 +10701,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "data_literal",
             "named": true
           }
@@ -10146,6 +10721,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -10155,6 +10734,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -10317,6 +10900,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_literal",
+          "named": true
+        },
+        {
           "type": "array_type",
           "named": true
         },
@@ -10326,6 +10913,10 @@
         },
         {
           "type": "await_expression",
+          "named": true
+        },
+        {
+          "type": "bare_tag",
           "named": true
         },
         {
@@ -10576,6 +11167,10 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -10585,6 +11180,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -10842,6 +11441,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -10851,6 +11454,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -11012,6 +11619,10 @@
         "required": true,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
             "type": "array_type",
             "named": true
           },
@@ -11021,6 +11632,10 @@
           },
           {
             "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "bare_tag",
             "named": true
           },
           {
@@ -11199,6 +11814,10 @@
   },
   {
     "type": "\"",
+    "named": false
+  },
+  {
+    "type": "#",
     "named": false
   },
   {

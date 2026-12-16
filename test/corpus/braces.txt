@@ -37,8 +37,8 @@ Match arm bodies: a comma makes a literal, otherwise a block
 
 const f = (s) {
     match (s) {
-        a => {x, y},
-        b => {
+        #a => {x, y},
+        #b => {
             count = count + 1
         },
         else => 0
@@ -58,12 +58,14 @@ const f = (s) {
         (match_expression
           value: (identifier)
           (match_arm
-            pattern: (identifier)
+            pattern: (bare_tag
+              name: (identifier))
             body: (data_literal
               (identifier)
               (identifier)))
           (match_arm
-            pattern: (identifier)
+            pattern: (bare_tag
+              name: (identifier))
             body: (block
               (assignment
                 left: (identifier)
@@ -109,7 +111,7 @@ A type prefix may be separated from its literal by spaces
 
 const main = () {
     let p = point {x = 1.0, y = 2.0}
-    let bytes = []u8 {1, 2}
+    let bytes = []u8 [1, 2]
 }
 
 ---
@@ -136,7 +138,7 @@ const main = () {
           value: (typed_literal
             type: (array_type
               element: (type_identifier))
-            value: (data_literal
+            value: (array_literal
               (integer)
               (integer))))))))
 
@@ -159,7 +161,7 @@ const g = (a, b) {
 const h = (xs) {
     let first = xs
 
-    []u8 {1, 2}
+    []u8 [1, 2]
 }
 
 ---
@@ -212,7 +214,7 @@ const h = (xs) {
         (typed_literal
           type: (array_type
             element: (type_identifier))
-          value: (data_literal
+          value: (array_literal
             (integer)
             (integer)))))))
 
@@ -221,9 +223,9 @@ Comprehensions
 ==================
 
 const f = () {
-    let squares = {x * x for (x in 0..10)}
-    let evens = {x for (x in numbers) if (x % 2 == 0)}
-    let zeros = []u8 {0 for (0..4)}
+    let squares = [x * x for (x in 0..10)]
+    let evens = [x for (x in numbers) if (x % 2 == 0)]
+    let zeros = []u8 [0 for (0..4)]
 }
 
 ---
@@ -236,7 +238,7 @@ const f = () {
       (block
         (local_declaration
           (identifier)
-          (data_literal
+          (array_literal
             (comprehension
               (binary_expression
                 (identifier)
@@ -247,7 +249,7 @@ const f = () {
                 (integer)))))
         (local_declaration
           (identifier)
-          (data_literal
+          (array_literal
             (comprehension
               (identifier)
               (identifier)
@@ -262,7 +264,7 @@ const f = () {
           (typed_literal
             (array_type
               (type_identifier))
-            (data_literal
+            (array_literal
               (comprehension
                 (integer)
                 (range_expression

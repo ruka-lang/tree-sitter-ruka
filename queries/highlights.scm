@@ -50,8 +50,11 @@
 (prelude_type
   (prelude_identifier) @function.builtin)
 
-((identifier) @constructor
-  (#any-of? @constructor "some" "none" "ok" "err"))
+; A tag without its type, with its `#`.
+(bare_tag) @constructor
+
+(bare_tag
+  name: (identifier) @constructor)
 
 ((identifier) @type.builtin
   (#match? @type.builtin "^(int|uint|float|[iu][0-9]+|f32|f64|bool|rune|string|strand|void|never|type)$"))
@@ -157,9 +160,8 @@
 ; Calls and fields
 ; ----------------
 
-((call_expression
+(call_expression
   function: (identifier) @function.call)
-  (#not-any-of? @function.call "some" "none" "ok" "err"))
 
 (field_expression
   field: (identifier) @variable.member)

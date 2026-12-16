@@ -90,12 +90,13 @@ CASES = {
         ]),
         ("    let f = 1.5e3", [("1.5e3", "number.float")]),
         ("    let c = '\\u{1F600}'", [("'", "character")]),
-        ("    let value = some(1) or none", [
+        ("    let value = #some(1) or #none", [
+            ("#", "constructor"),
             ("some", "constructor"),
             ("or", "keyword.operator"),
             ("none", "constructor"),
         ]),
-        ("    let x = $cast(n) catch (e) return err(e)", [
+        ("    let x = $cast(n) catch (e) return #err(e)", [
             ("$cast", "function.builtin"),
             ("catch", "keyword.exception"),
             ("return", "keyword.return"),
@@ -134,7 +135,7 @@ CASES = {
             ("fetch", "function.call"),
         ]),
         ("    let page = t.await?", [("await", "keyword.coroutine")]),
-        ("    let pages = $all({async a(), async b()})", [
+        ("    let pages = $all([async a(), async b()])", [
             ("$all", "function.builtin"),
             ("async", 2, "keyword.coroutine"),
         ]),

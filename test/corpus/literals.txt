@@ -2,14 +2,14 @@
 Numbers
 ==================
 
-const a = {42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9}
+const a = [42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9]
 
 ---
 
 (source_file
   (declaration
     name: (identifier)
-    value: (data_literal
+    value: (array_literal
       (integer)
       (integer)
       (integer)
@@ -23,14 +23,14 @@ const a = {42, 1_000_000, 0xff_80, 0o755, 0b1010, 0.5, 6.022e23, 1e-9}
 Characters and booleans
 ==================
 
-const a = {'a', '\n', '\u{1F600}', true, false, void}
+const a = ['a', '\n', '\u{1F600}', true, false, void]
 
 ---
 
 (source_file
   (declaration
     name: (identifier)
-    value: (data_literal
+    value: (array_literal
       (character)
       (character)
       (character)
@@ -98,8 +98,8 @@ const main = () {
         x,
         y = 0.0,
     }
-    let bytes = []u8{1, 2}
-    let pair = [_]{1, 2}
+    let bytes = []u8[1, 2]
+    let pair = [_][1, 2]
 }
 
 ---
@@ -134,7 +134,7 @@ const main = () {
           value: (typed_literal
             type: (array_type
               element: (type_identifier))
-            value: (data_literal
+            value: (array_literal
               (integer)
               (integer))))
         (local_declaration
@@ -142,7 +142,7 @@ const main = () {
           value: (typed_literal
             type: (array_type
               size: (identifier))
-            value: (data_literal
+            value: (array_literal
               (integer)
               (integer))))))))
 
@@ -168,3 +168,279 @@ const limit = 1 // trailing
     name: (identifier)
     value: (integer))
   (line_comment))
+
+==================
+Arrays in brackets
+==================
+
+const f = (xs: []int) {
+    let empty: []string = []
+    let one = [1]
+    let grid = [[1, 2], [3, 4]]
+    let points = [{x = 1}, {x = 2}]
+    let fixed = [3]u8 [1, 2, 3]
+    let counted = [_]int [1, 2]
+    let [first, var second] = xs
+    var held: []int = []
+
+    read(var held)
+
+    let nested: [2][3]int = [[1, 2, 3], [4, 5, 6]]
+    let inner = [[1], [2]][0]
+    let counts = [_] [1, 2]
+    let item = xs[0]
+    use([1, 2], xs[1..])
+
+    match (xs) {
+        [a, _] => [a],
+        else => []
+    }
+
+    [item]
+}
+
+---
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters
+        (parameter
+          (identifier)
+          (array_type
+            (type_identifier))))
+      (block
+        (local_declaration
+          (identifier)
+          (array_type
+            (type_identifier))
+          (array_literal))
+        (local_declaration
+          (identifier)
+          (array_literal
+            (integer)))
+        (local_declaration
+          (identifier)
+          (array_literal
+            (array_literal
+              (integer)
+              (integer))
+            (array_literal
+              (integer)
+              (integer))))
+        (local_declaration
+          (identifier)
+          (array_literal
+            (data_literal
+              (field_initializer
+                (identifier)
+                (integer)))
+            (data_literal
+              (field_initializer
+                (identifier)
+                (integer)))))
+        (local_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (integer)
+              (type_identifier))
+            (array_literal
+              (integer)
+              (integer)
+              (integer))))
+        (local_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (identifier)
+              (type_identifier))
+            (array_literal
+              (integer)
+              (integer))))
+        (local_declaration
+          (array_literal
+            (identifier)
+            (identifier))
+          (identifier))
+        (local_declaration
+          (identifier)
+          (array_type
+            (type_identifier))
+          (array_literal))
+        (call_expression
+          (identifier)
+          (arguments
+            (identifier)))
+        (local_declaration
+          (identifier)
+          (array_type
+            (integer)
+            (array_type
+              (integer)
+              (type_identifier)))
+          (array_literal
+            (array_literal
+              (integer)
+              (integer)
+              (integer))
+            (array_literal
+              (integer)
+              (integer)
+              (integer))))
+        (local_declaration
+          (identifier)
+          (index_expression
+            (array_literal
+              (array_literal
+                (integer))
+              (array_literal
+                (integer)))
+            (integer)))
+        (local_declaration
+          (identifier)
+          (typed_literal
+            (array_type
+              (identifier))
+            (array_literal
+              (integer)
+              (integer))))
+        (local_declaration
+          (identifier)
+          (index_expression
+            (identifier)
+            (integer)))
+        (call_expression
+          (identifier)
+          (arguments
+            (array_literal
+              (integer)
+              (integer))
+            (index_expression
+              (identifier)
+              (range_expression
+                (integer)))))
+        (match_expression
+          (identifier)
+          (match_arm
+            (array_literal
+              (identifier)
+              (identifier))
+            (array_literal
+              (identifier)))
+          (match_arm
+            (array_literal)))
+        (array_literal
+          (identifier))))))
+
+==================
+Tags without their type
+==================
+
+const f = (s: shape): ?int {
+    let a: shape = #empty
+    let b = [#circle(2.0), #rect({w = 1.0, h = 2.0})]
+
+    if (s == #empty or #empty == s) return #none
+    if (#some(#circle(r)) = found) return #some(r)
+
+    match (s) {
+        #empty or #circle(_) => #none,
+        shape.rect(size) => #some(1)
+    }
+}
+
+---
+
+(source_file
+  (declaration
+    (identifier)
+    (function_expression
+      (parameters
+        (parameter
+          (identifier)
+          (type_identifier)))
+      (option_type
+        (type_identifier))
+      (block
+        (local_declaration
+          (identifier)
+          (type_identifier)
+          (bare_tag
+            (identifier)))
+        (local_declaration
+          (identifier)
+          (array_literal
+            (call_expression
+              (bare_tag
+                (identifier))
+              (arguments
+                (float)))
+            (call_expression
+              (bare_tag
+                (identifier))
+              (arguments
+                (data_literal
+                  (field_initializer
+                    (identifier)
+                    (float))
+                  (field_initializer
+                    (identifier)
+                    (float)))))))
+        (if_expression
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (bare_tag
+                (identifier)))
+            (binary_expression
+              (bare_tag
+                (identifier))
+              (identifier)))
+          (return_expression
+            (bare_tag
+              (identifier))))
+        (if_expression
+          (pattern_condition
+            (call_expression
+              (bare_tag
+                (identifier))
+              (arguments
+                (call_expression
+                  (bare_tag
+                    (identifier))
+                  (arguments
+                    (identifier)))))
+            (identifier))
+          (return_expression
+            (call_expression
+              (bare_tag
+                (identifier))
+              (arguments
+                (identifier)))))
+        (match_expression
+          (identifier)
+          (match_arm
+            (binary_expression
+              (bare_tag
+                (identifier))
+              (call_expression
+                (bare_tag
+                  (identifier))
+                (arguments
+                  (identifier))))
+            (bare_tag
+              (identifier)))
+          (match_arm
+            (call_expression
+              (field_expression
+                (identifier)
+                (identifier))
+              (arguments
+                (identifier)))
+            (call_expression
+              (bare_tag
+                (identifier))
+              (arguments
+                (integer)))))))))

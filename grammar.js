@@ -6,11 +6,11 @@
  * highlighting, so it is more lenient than the spec in a few places:
  *
  * - Patterns in `if`/`while` conditions, `for` headers, and `match` arms are
- *   parsed as expressions. Every pattern form there (`some(x)`, `.{a, b}`,
+ *   parsed as expressions. Every pattern form there (`#some(x)`, `[a, b]`,
  *   `'a' or 'e'`, `x as y`, open ranges) is also expression syntax, which
  *   avoids a pattern/expression ambiguity the parser can't settle early.
- * - Destructuring patterns in declarations (`let {x, y} = p`) are parsed as
- *   data literals for the same reason.
+ * - Destructuring patterns in declarations (`let {x, y} = p`, `let [a, b] = xs`)
+ *   are parsed as literals for the same reason.
  * - Braces that could be a block or a one-item literal are read as a block
  *   wherever a block is allowed.
  * - What follows `return`, `break`, or `continue` belongs to it only on the
@@ -86,6 +86,9 @@ module.exports = grammar({
     // same line, as in `int!string` and `int![]u8`, not what goes on after an
     // unwrap.
     $._error_type,
+    // Zero-width, after the `]` of an array's type: the type of its items touches
+    // it, as in `[]u8`. Without one the brackets are an array.
+    $._item_type,
     // Never produced; valid only during error recovery, when the scanner
     // should stay out of the way.
     $._error_sentinel,
@@ -106,9 +109,10 @@ module.exports = grammar({
     [$._expression, $.scoped_type],
     [$.parameter, $._type_name],
     [$.block, $.data_literal],
+    // `[n]` is the length of a type when a type follows, and an array otherwise.
+    [$._expression, $._counted_array],
     [$._expression, $.field_initializer],
     [$._statement, $._data_item],
-    [$._statement, $.comprehension],
     [$._declaration_pattern, $.label],
     [$.function_expression],
     [$.call_expression],
@@ -129,7 +133,7 @@ module.exports = grammar({
         choice('const', 'private', 'override'),
         choice(
           seq(field('name', $.identifier), optional(field('receiver', $.receiver))),
-          field('pattern', $.data_literal),
+          field('pattern', choice($.data_literal, $.array_literal)),
         ),
         optional(seq(':', field('type', $._type))),
         '=',
@@ -166,9 +170,9 @@ module.exports = grammar({
       field('body', $.block),
     ),
 
-    // A destructuring pattern (`{x, var y}`, `{pow as power}`) is written
-    // exactly like a data literal, so it is parsed as one.
-    _declaration_pattern: $ => choice($.identifier, $.data_literal),
+    // A destructuring pattern (`{x, var y}`, `[first, second]`) is written
+    // exactly like a literal, so it is parsed as one.
+    _declaration_pattern: $ => choice($.identifier, $.data_literal, $.array_literal),
 
     // ---------------------------------------------------------------------
     // Statements
@@ -239,7 +243,9 @@ module.exports = grammar({
       $.character,
       $.string,
       $.multiline_string,
+      $.bare_tag,
       $.data_literal,
+      $.array_literal,
       $.typed_literal,
       $.function_expression,
       $.if_expression,
@@ -379,18 +385,46 @@ module.exports = grammar({
     // The literal's `{` must be on the same line as its type prefix. Newlines
     // are whitespace to this parser, so without that a literal starting a
     // statement would attach to the expression on the line above.
-    typed_literal: $ => prec(PREC.postfix, seq(
-      field('type', $._expression),
-      field('value', alias($._attached_data_literal, $.data_literal)),
-    )),
+    typed_literal: $ => choice(
+      prec(PREC.postfix, seq(
+        field('type', $._expression),
+        field('value', alias($._attached_data_literal, $.data_literal)),
+      )),
+      // After any other expression a `[` on the same line is an index.
+      prec.dynamic(1, prec(PREC.postfix, seq(
+        field('type', choice($.array_type, alias($._counted_array, $.array_type))),
+        field('value', alias($._attached_array_literal, $.array_literal)),
+      ))),
+    ),
 
-    data_literal: $ => seq('{', choice(commaSep($._data_item), $.comprehension), '}'),
+    // A record, or a pattern that takes one apart.
+    data_literal: $ => seq('{', commaSep($._data_item), '}'),
 
     _attached_data_literal: $ => seq(
       alias($._same_line_brace, '{'),
-      choice(commaSep($._data_item), $.comprehension),
+      commaSep($._data_item),
       '}',
     ),
+
+    // An array, or a pattern that takes one apart.
+    array_literal: $ => seq(optional($._same_line), $._array_items),
+
+    _attached_array_literal: $ => seq($._same_line, $._array_items),
+
+    _array_items: $ => seq(
+      '[',
+      choice(
+        commaSep(seq(optional(choice('var', 'local')), $._expression)),
+        $.comprehension,
+      ),
+      ']',
+    ),
+
+    // `[_]` in front of a literal whose items say their type.
+    _counted_array: $ => seq(optional($._same_line), '[', field('size', $.identifier), ']'),
+
+    // A tag without its type: `#empty`, and `#some` in `#some(x)`.
+    bare_tag: $ => seq('#', field('name', alias(token.immediate(/[a-zA-Z_][a-zA-Z0-9_]*/), $.identifier))),
 
     // Builds an array: the value once for each item, or for each item the
     // filter keeps. The pattern is parsed as an expression, as in `for`.
@@ -588,7 +622,8 @@ module.exports = grammar({
       // literal takes its length from it.
       optional(choice('..', '&', field('size', $._expression))),
       ']',
-      optional(field('element', $._type)),
+      $._item_type,
+      field('element', $._type),
     )),
 
     // `move` before it: a function that may be called once. Where `move` could

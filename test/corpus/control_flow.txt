@@ -52,8 +52,8 @@ Pattern conditions
 ==================
 
 const main = () {
-    if (some(name) = lookup(id)) greet(name)
-    while (some(line) = stream.next()) process(line)
+    if (#some(name) = lookup(id)) greet(name)
+    while (#some(line) = stream.next()) process(line)
 }
 
 ---
@@ -67,7 +67,8 @@ const main = () {
         (if_expression
           condition: (pattern_condition
             pattern: (call_expression
-              function: (identifier)
+              function: (bare_tag
+                name: (identifier))
               arguments: (arguments
                 (identifier)))
             value: (call_expression
@@ -81,7 +82,8 @@ const main = () {
         (while_expression
           condition: (pattern_condition
             pattern: (call_expression
-              function: (identifier)
+              function: (bare_tag
+                name: (identifier))
               arguments: (arguments
                 (identifier)))
             value: (call_expression
@@ -167,8 +169,8 @@ Match
 
 const area = (s: shape): f64 {
     match (s) {
-        circle(r) => 3.14 * r * r,
-        rect({w, h}) => w * h,
+        #circle(r) => 3.14 * r * r,
+        #rect({w, h}) => w * h,
         'a' or 'e' => 1.0,
         n if n > 10 => 2.0,
         100.. => {
@@ -195,7 +197,8 @@ const area = (s: shape): f64 {
           value: (identifier)
           (match_arm
             pattern: (call_expression
-              function: (identifier)
+              function: (bare_tag
+                name: (identifier))
               arguments: (arguments
                 (identifier)))
             body: (binary_expression
@@ -205,7 +208,8 @@ const area = (s: shape): f64 {
               right: (identifier)))
           (match_arm
             pattern: (call_expression
-              function: (identifier)
+              function: (bare_tag
+                name: (identifier))
               arguments: (arguments
                 (data_literal
                   (identifier)

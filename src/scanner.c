@@ -18,6 +18,8 @@
 //   next line is not taken for the value.
 // - A zero-width marker after a `!` when an error type follows on the same line
 //   (`int!string`), and not what goes on after an unwrap.
+// - A zero-width marker after the `]` of an array type, when its item type follows
+//   (`[]u8`), so that `[]` at the end of a line is an array that holds nothing.
 // - A `-` that is first on its line and attached to what follows (`-total`).
 //   It is a negation that starts a statement. With a space after it, a `-`
 //   that starts a line is a subtraction from the line above.
@@ -36,6 +38,7 @@ enum TokenType {
     SAME_LINE,
     SAME_LINE_VALUE,
     ERROR_TYPE,
+    ITEM_TYPE,
     ERROR_SENTINEL,
 };
 
@@ -226,6 +229,35 @@ static bool scan_error_type(TSLexer *lexer, const bool *valid_symbols) {
     return valid_symbols[SAME_LINE];
 }
 
+// After the `]` of brackets that may be an array's type or an array, when the type of its
+// items touches it. Nothing is consumed. Brackets that touch it are of an inner array's
+// type when that has its item type after it, as in `[2][3]int`, and an index otherwise.
+static bool scan_item_type(TSLexer *lexer, const bool *valid_symbols) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = ITEM_TYPE;
+
+    unsigned depth = 0;
+    int32_t next = lexer->lookahead;
+
+    if (next != '[') return starts_name(next) || next == '?' || next == '&' || next == '!' || next == '(';
+
+    while (depth > 0 || lexer->lookahead == '[') {
+        if (lexer->lookahead == '\n' || lexer->eof(lexer)) break;
+        if (lexer->lookahead == '[') depth++;
+        if (lexer->lookahead == ']') depth--;
+
+        advance(lexer);
+    }
+
+    next = lexer->lookahead;
+
+    if (depth == 0 && (starts_name(next) || next == '?' || next == '&' || next == '!' || next == '(')) return true;
+
+    lexer->result_symbol = SAME_LINE;
+
+    return valid_symbols[SAME_LINE];
+}
+
 bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     (void)payload;
 
@@ -237,6 +269,14 @@ bool tree_sitter_ruka_external_scanner_scan(void *payload, TSLexer *lexer, const
 
     if (valid_symbols[MULTILINE_CONTENT]) {
         return scan_string_content(lexer, false, MULTILINE_CONTENT);
+    }
+
+    if (valid_symbols[ITEM_TYPE]) {
+        int32_t next = lexer->lookahead;
+
+        if (starts_name(next) || next == '?' || next == '&' || next == '!' || next == '(' || next == '[') {
+            return scan_item_type(lexer, valid_symbols);
+        }
     }
 
     if (valid_symbols[SAME_LINE_VALUE]) {

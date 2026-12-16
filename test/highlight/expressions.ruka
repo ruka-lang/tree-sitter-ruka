@@ -12,15 +12,16 @@ const main = () {
 //          ^ number.float
     let c = '\u{1F600}'
 //          ^ character
-    let value = some(1) or none
+    let value = #some(1) or #none
 //              ^ constructor
-//                      ^ keyword.operator
-//                         ^ constructor
-    let x = $cast(n) catch (e) return err(e)
+//               ^ constructor
+//                       ^ keyword.operator
+//                           ^ constructor
+    let x = $cast(n) catch (e) return #err(e)
 //          ^ function.builtin
 //                   ^ keyword.exception
 //                             ^ keyword.return
-//                                    ^ constructor
+//                                     ^ constructor
     let led = $board.leds
 //            ^ variable.builtin
 //                   ^ variable.member
@@ -52,7 +53,7 @@ const main = () {
 //                ^ function.call
     let page = t.await?
 //               ^ keyword.coroutine
-    let pages = $all({async a(), async b()})
+    let pages = $all([async a(), async b()])
 //              ^ function.builtin
 //                               ^ keyword.coroutine
 }

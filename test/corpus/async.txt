@@ -33,8 +33,8 @@ Awaiting several tasks
 ==================
 
 const main = () {
-    let pages = $all({async fetch(a), async fetch(b)})
-    if (some(result) = $timeout(request, 5000)) show(result)
+    let pages = $all([async fetch(a), async fetch(b)])
+    if (#some(result) = $timeout(request, 5000)) show(result)
 }
 
 ---
@@ -50,7 +50,7 @@ const main = () {
           value: (call_expression
             function: (prelude_identifier)
             arguments: (arguments
-              (data_literal
+              (array_literal
                 (async_expression
                   (call_expression
                     function: (identifier)
@@ -64,7 +64,8 @@ const main = () {
         (if_expression
           condition: (pattern_condition
             pattern: (call_expression
-              function: (identifier)
+              function: (bare_tag
+                name: (identifier))
               arguments: (arguments
                 (identifier)))
             value: (call_expression
